@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StockEase</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#172033;--muted:#788397;--line:#e7ecf3;--blue:#3563e9;--bluebg:#edf2ff;--green:#16865b;--greenbg:#e8f7ef;--amber:#b7791f;--amberbg:#fff5df;--red:#c2414b;--redbg:#ffebeb;--nav:#17233d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 13px;font-weight:650}.app{display:flex;min-height:100vh}.sidebar{width:225px;background:var(--nav);color:#fff;padding:24px 15px;flex-shrink:0}.brand{font-size:21px;font-weight:850;margin:0 0 30px 9px}.brand span{color:#91adff}.navlabel{font-size:10px;color:#8997b0;letter-spacing:1.2px;margin:20px 10px 8px}.nav button{width:100%;display:flex;gap:11px;text-align:left;background:transparent;color:#bdc7d9;padding:12px;margin:3px 0}.nav button.active,.nav button:hover{background:#2a3b5d;color:#fff}.sidebottom{margin:35px 8px;color:#91a0b8;font-size:11px}.main{padding:27px 32px;max-width:1500px;width:100%;margin:auto;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.eyebrow{font-size:11px;color:var(--muted)}h1{font-size:25px;margin:3px 0 0;letter-spacing:-.6px}h2{font-size:18px;margin:0 0 4px}h3{font-size:15px;margin:0}.muted,.sub{color:var(--muted)}.sub{font-size:11px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--bluebg);color:var(--blue);font-weight:800}.page{display:none}.page.active{display:block}.welcome{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.welcome p{margin:0;color:var(--muted)}.primary{background:var(--blue);color:white}.secondary{background:#eef1f7;color:#34415a}.danger{background:var(--redbg);color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:17px 0}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.bubble{width:30px;height:30px;border-radius:9px;background:var(--bluebg);color:var(--blue);display:grid;place-items:center}.statnum{font-size:25px;font-weight:850;margin:10px 0 1px;letter-spacing:-.7px}.statnote{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}.card{margin-bottom:15px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:var(--muted);font-size:10px;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #f0f2f6;font-size:12px}tr:last-child td{border:0}.prod{font-weight:750}.pill{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;font-weight:750}.safe{background:var(--greenbg);color:var(--green)}.low{background:var(--amberbg);color:var(--amber)}.critical,.out{background:var(--redbg);color:var(--red)}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search,.field input,.field select{border:1px solid var(--line);border-radius:9px;padding:10px 11px;outline:none;background:white;color:var(--ink)}.search{min-width:190px}.filters{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.chip{background:#f0f3f8;color:#526078;padding:8px 11px;font-size:11px}.chip.on{background:var(--bluebg);color:var(--blue)}.actions{display:flex;gap:5px}.mini{padding:6px 8px;font-size:11px;background:#f0f3f8;color:#34415a}.empty{text-align:center;color:var(--muted);padding:24px}.pagehead{margin-bottom:17px}.pagehead p{margin:3px 0;color:var(--muted)}.bars{display:flex;align-items:end;gap:9px;height:120px;padding:8px 5px 0}.barcol{flex:1;text-align:center;font-size:10px;color:var(--muted)}.bar{background:#9bb4ff;border-radius:6px 6px 0 0;min-height:4px;margin-bottom:6px}.bar.today{background:var(--blue)}.modalback{display:none;position:fixed;inset:0;background:#10182888;z-index:5;align-items:center;justify-content:center;padding:15px}.modalback.show{display:flex}.modal{background:white;border-radius:15px;padding:21px;width:min(460px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}.modal h3{margin-bottom:14px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:11px;color:#657188;font-weight:700}.field input,.field select{width:100%}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.rowline{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.rowline:last-child{border:0}.notice{padding:10px;border-radius:9px;background:var(--greenbg);color:var(--green);font-size:12px;margin:10px 0}.cartbar{position:sticky;bottom:8px;background:var(--blue);color:white;padding:13px 15px;border-radius:13px;display:flex;align-items:center;justify-content:space-between;margin-top:10px;box-shadow:0 5px 20px #244bb533}.login{max-width:420px;margin:8vh auto;background:white;border:1px solid var(--line);border-radius:18px;padding:25px}.login h2{font-size:24px}.tabrow{display:flex;gap:7px;flex-wrap:wrap}.receipt{border:1px dashed #cbd3df;border-radius:10px;padding:15px;margin-top:10px}.small{font-size:11px}
+@media(max-width:900px){.sidebar{width:190px}.main{padding:23px 18px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:12px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:18px;margin:0}.navlabel,.sidebottom{display:none}.nav{display:flex;gap:2px}.nav button{width:auto;padding:9px;margin:0;font-size:0}.nav button span{font-size:16px}.main{padding:18px 13px}.top{margin-bottom:19px}h1{font-size:22px}.stats{gap:8px}.stat{padding:12px}.statnum{font-size:21px}.card{padding:13px}.welcome{align-items:flex-start}.welcome .primary{font-size:11px;padding:9px}.search{min-width:0;width:100%}.toolbar{width:100%}.toolbar .search{flex:1}.grid{gap:0}}
+</style></head><body>
+<div class="app"><aside class="sidebar"><div class="brand">Stock<span>Ease</span></div><nav class="nav">
+<button class="active" data-page="dashboard"><span>▦</span>Dashboard</button><button data-page="pos"><span>＋</span>New Sale</button><button data-page="inventory"><span>▤</span>Inventory</button><button data-page="transactions"><span>↕</span>Transactions</button><button data-page="employees" id="employeesNav" style="display:none"><span>♙</span>Employees</button><button data-page="profit"><span>⌁</span>Profit & Forecast</button><button data-page="account"><span>⚙</span>Account</button></nav><div class="sidebottom">Small business inventory<br>and point of sale</div></aside>
+<main class="main"><header class="top"><div><div class="eyebrow">SMALL BUSINESS MANAGEMENT</div><h1 id="pageTitle">Dashboard</h1></div><div class="avatar" id="avatar">SE</div></header>
+<section class="page active" id="dashboard"><div class="welcome"><div><h2 id="hello">Good day 👋</h2><p>Here's your store performance at a glance.</p></div><button class="primary" onclick="showPage('pos')">＋ New sale</button></div>
+<div class="stats">
+<div class="stat"><div class="stathead">Total products <span class="bubble">▤</span></div><div class="statnum" id="sProducts">0</div><div class="statnote">Active product types</div></div>
+<div class="stat"><div class="stathead">Stock units <span class="bubble">▦</span></div><div class="statnum" id="sUnits">0</div><div class="statnote">Units currently available</div></div>
+<div class="stat"><div class="stathead">Today's revenue <span class="bubble">↗</span></div><div class="statnum" id="sRevenue">Rp0</div><div class="statnote" id="sOrders">0 completed sales</div></div>
+<div class="stat"><div class="stathead">Low-stock items <span class="bubble">⚑</span></div><div class="statnum" id="sLow">0</div><div class="statnote">Need replenishment</div></div></div>
+<div class="grid"><div class="card"><div class="cardhead"><h3>Sales overview</h3><small class="muted">Last 7 days</small></div><div class="bars" id="salesBars"></div></div><div class="card"><div class="cardhead"><h3>Inventory alerts</h3><button class="mini" onclick="showPage('inventory')">View all</button></div><div id="alerts"></div></div></div>
+<div class="card"><div class="cardhead"><h3>Recent transactions</h3><button class="mini" onclick="showPage('transactions')">See history →</button></div><div id="recent"></div></div>
+</section>
+<section class="page" id="pos"><div class="pagehead"><h2>Point of Sale</h2><p>Select products, build a cart, and record a payment.</p></div><div class="card"><div class="cardhead"><h3>Product catalogue</h3><input class="search" id="posSearch" placeholder="Search product or SKU…" oninput="renderPOS()"></div><div id="posProducts"></div></div><div class="card"><div class="cardhead"><h3>Current cart</h3><button class="mini" onclick="clearCart()">Clear cart</button></div><div id="cartLines"></div><div class="cartbar"><div><div class="small">TOTAL · <span id="cartCount">0</span> UNITS</div><b id="cartTotal">Rp0</b></div><button style="background:white;color:var(--blue)" onclick="checkout()">Checkout →</button></div></div></section>
+<section class="page" id="inventory"><div class="welcome"><div><h2>Inventory management</h2><p>Manage products, quantities, and stock alerts.</p></div><button class="primary" id="addProductBtn" onclick="openProduct()">＋ Add product</button></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Products</div><div class="statnum" id="iProducts">0</div></div><div class="stat"><div class="stathead">Low stock</div><div class="statnum" id="iLow">0</div></div><div class="stat"><div class="stathead">Out of stock</div><div class="statnum" id="iOut">0</div></div><div class="stat"><div class="stathead">Inventory value</div><div class="statnum" id="iValue">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>Products</h3><input class="search" id="invSearch" placeholder="Search name or SKU…" oninput="renderInventory()"></div><div class="filters" id="stockFilters"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="low">Low stock</button><button class="chip" data-filter="out">Out of stock</button></div><div class="filters"><span class="muted small">Sort:</span><button class="chip on" data-sort="name">Name</button><button class="chip" data-sort="stock">Stock</button><button class="chip" data-sort="price">Price</button></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>SELL PRICE</th><th>BUY COST</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="invRows"></tbody></table></div></div></section>
+<section class="page" id="transactions"><div class="pagehead"><h2>Transaction history</h2><p>Review sales, payment methods, and receipts.</p></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Sales total</div><div class="statnum" id="tRevenue">Rp0</div></div><div class="stat"><div class="stathead">Orders</div><div class="statnum" id="tOrders">0</div></div><div class="stat"><div class="stathead">Units sold</div><div class="statnum" id="tUnits">0</div></div><div class="stat"><div class="stathead">Average order</div><div class="statnum" id="tAov">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>All transactions</h3><input class="search" id="trxSearch" placeholder="Search transaction ID…" oninput="renderTransactions()"></div><div class="filters" id="periodFilters"><button class="chip on" data-period="all">All time</button><button class="chip" data-period="day">Today</button><button class="chip" data-period="week">7 days</button><button class="chip" data-period="month">This month</button></div><div class="filters" id="payFilters"><button class="chip on" data-pay="ALL">All payments</button><button class="chip" data-pay="CASH">Cash</button><button class="chip" data-pay="QRIS">QRIS</button><button class="chip" data-pay="CARD">Card</button></div><div class="tablewrap"><table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>PAYMENT</th><th>TOTAL</th><th>DETAIL</th></tr></thead><tbody id="trxRows"></tbody></table></div><div class="toolbar" style="margin-top:12px"><button class="secondary" onclick="exportCSV()">↓ Export CSV</button></div></div></section>
+<section class="page" id="employees"><div class="pagehead"><h2>Employee management</h2><p>View people who have access to this store and manage their membership.</p></div><div class="card"><div class="cardhead"><div><h3>Your team</h3><div class="sub">Only the CEO can manage store members.</div></div><button class="secondary" onclick="window.loadStockEaseEmployees?.()">↻ Refresh</button></div><div id="employeeMessage" class="notice" style="display:none"></div><div class="tablewrap"><table><thead><tr><th>USER ID</th><th>ROLE</th><th>JOINED</th><th>ACTION</th></tr></thead><tbody id="employeeRows"><tr><td colspan="4" class="empty">Open this page to load employees.</td></tr></tbody></table></div><p class="sub">Names and email addresses are not currently stored in a public profile table, so members are identified by their account ID.</p></div></section>
+<section class="page" id="profit"><div class="pagehead"><h2>Profit & stock forecast</h2><p>Use recorded sales and product costs to guide your next stock purchase.</p></div><div class="notice" style="background:var(--bluebg);color:var(--blue)">Forecasts use the last 30 days of recorded sales. They are estimates, not guarantees. Products without a purchase cost are excluded from profit rankings.</div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Gross profit · last 30 days</div><div class="statnum" id="pfGross">Rp0</div><div class="statnote">From sales with recorded cost</div></div><div class="stat"><div class="stathead">Units sold · last 30 days</div><div class="statnum" id="pfUnits">0</div><div class="statnote">Recorded item quantities</div></div><div class="stat"><div class="stathead">Products with cost data</div><div class="statnum" id="pfCosted">0</div><div class="statnote">Ready for profit analysis</div></div><div class="stat"><div class="stathead">Estimated restock budget</div><div class="statnum" id="pfBudget">Rp0</div><div class="statnote">For recommended quantities</div></div></div><div class="grid"><div class="card"><div class="cardhead"><h3>Most profitable products</h3><span class="pill safe">Top performers</span></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>UNITS SOLD</th><th>GROSS PROFIT</th></tr></thead><tbody id="pfTop"></tbody></table></div></div><div class="card"><div class="cardhead"><h3>Least profitable products</h3><span class="pill low">Review purchase</span></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>UNITS SOLD</th><th>GROSS PROFIT</th></tr></thead><tbody id="pfBottom"></tbody></table></div></div></div><div class="card"><div class="cardhead"><h3>Restocking recommendations</h3><small class="muted">Next 30 days · includes 20% safety stock</small></div><p class="sub">Recommendations balance forecast demand, current stock, and gross profit per unit. Low-profit products are not automatically discontinued; review demand and margins before deciding.</p><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>FORECAST DEMAND</th><th>CURRENT STOCK</th><th>SUGGESTED BUY</th><th>EST. COST</th><th>GUIDANCE</th></tr></thead><tbody id="pfRecs"></tbody></table></div></div></section>
+<section class="page" id="account"><div class="pagehead"><h2>Account & store settings</h2><p>Manage your profile and inventory preferences.</p></div><div class="card"><h3>Profile</h3><div class="field"><label>DISPLAY NAME</label><input id="ownerName" value="Store Owner"></div><div class="field"><label>STORE NAME</label><input id="storeName" value="StockEase Demo Store"></div><button class="primary" onclick="saveSettings()">Save profile</button></div><div class="card"><div class="cardhead"><div><h3>Employee invite code</h3><p class="sub">Share this code only with people you want to invite to your store.</p></div></div><div class="toolbar"><strong id="storeJoinCode" style="font-size:24px;letter-spacing:2px">Loading…</strong><button class="secondary" onclick="window.copyStockEaseJoinCode?.()">Copy code</button></div></div><div class="card"><h3>Store preferences</h3><div class="field"><label>DISPLAY CURRENCY</label><select id="currency"><option value="IDR">Indonesian Rupiah (IDR)</option><option value="USD">US Dollar (USD · approx. Rp16,000 per $1)</option></select></div><div class="field"><label>LOW-STOCK THRESHOLD</label><input id="threshold" type="number" min="0" value="10"></div><button class="primary" onclick="saveSettings()">Save settings</button><div id="settingsMsg" class="notice" style="display:none"></div></div><div class="card"><h3>About StockEase</h3><p class="muted small">StockEase is a small-business inventory and point-of-sale app. Products, stock and new sales are synced through your store's Supabase database.</p><button class="danger" onclick="resetDemo()">Reset demo data</button></div></section>
+</main></div>
+
+<div id="authGate" style="display:none;position:fixed;inset:0;background:#f5f7fb;z-index:20;overflow:auto;padding:24px">
+  <div class="login">
+    <div class="brand" style="color:#172033;margin:0 0 18px">Stock<span style="color:#3563e9">Ease</span></div>
+    <h2 id="authTitle">Welcome back</h2>
+    <p class="muted" id="authSubtitle">Sign in to your StockEase workspace.</p>
+    <div class="tabrow" style="margin:16px 0">
+      <button class="chip on" id="loginTab" type="button">Login</button>
+      <button class="chip" id="registerTab" type="button">Create account</button>
+    </div>
+    <div class="field"><label>EMAIL</label><input id="authEmail" type="email" placeholder="you@example.com" autocomplete="email"></div>
+    <div class="field"><label>PASSWORD</label><input id="authPassword" type="password" placeholder="At least 6 characters" autocomplete="current-password"></div>
+    <div id="registerFields" style="display:none">
+      <div class="field"><label>YOUR NAME</label><input id="authName" placeholder="Your name"></div>
+      <div class="field"><label>ACCOUNT TYPE</label><select id="authRole"><option value="ceo">CEO / Store owner</option><option value="employee">Employee</option></select></div>
+      <div class="field" id="storeNameField"><label>BUSINESS NAME</label><input id="authStore" placeholder="Your business name"></div>
+      <div class="field" id="joinCodeField" style="display:none"><label>STORE JOIN CODE</label><input id="authJoinCode" placeholder="Code provided by your CEO"></div>
+    </div>
+    <button class="primary" id="authSubmit" style="width:100%;margin-top:12px">Login</button>
+    <p class="small muted" id="authMessage" style="margin-top:13px"></p>
+  </div>
+</div>
+\n<div class="modalback" id="modal"><div class="modal"><h3 id="modalTitle">Add product</h3><div id="modalBody"></div><div class="modalactions"><button class="secondary" onclick="closeModal()">Cancel</button><button class="primary" id="modalSave">Save</button></div></div></div>
+<script>
+
+const seedProducts=[
+  {id:'demo-1',sku:'SKU-9902',name:'Tech-Shell Parka',price:450000,purchaseCost:null,stock:48},
+  {id:'demo-2',sku:'SKU-6412',name:'Urban Runner 2.0',price:899000,purchaseCost:null,stock:6},
+  {id:'demo-3',sku:'SKU-2201',name:'Aviator Pro Polarized',price:320000,purchaseCost:null,stock:29},
+  {id:'demo-4',sku:'SKU-1180',name:'Pro Studio Headphones',price:249000,purchaseCost:null,stock:9},
+  {id:'demo-5',sku:'SKU-3305',name:'Sandalwood Candle',price:34500,purchaseCost:null,stock:80},
+  {id:'demo-6',sku:'SKU-4410',name:'Heritage Leather Wallet',price:189000,purchaseCost:null,stock:2}
+];
+
+const savedProducts = localStorage.getItem('se_products');
+const hasSavedProductCatalogue = savedProducts !== null;
+const savedTransactions = localStorage.getItem('se_transactions');
+
+let products = hasSavedProductCatalogue ? JSON.parse(savedProducts) : seedProducts.map(p=>({...p}));
+let transactions = savedTransactions ? JSON.parse(savedTransactions) : [];
+let legacyTransactions = [...transactions];
+
+let cart={},editId=null,stockFilter='all',sortBy='name',period='all',payFilter='ALL';
+let settings=JSON.parse(localStorage.getItem('se_settings')||'null')||{
+  name:'Store Owner',store:'StockEase Demo Store',currency:'IDR',threshold:10
+};
+let threshold=Number(settings.threshold??10);
+let remoteReady=false;
+let syncing=false;
+
+const money=n=>settings.currency==='USD'
+  ? '$'+(Number(n)/16000).toLocaleString('en-US',{maximumFractionDigits:2})
+  : 'Rp'+Number(n).toLocaleString('id-ID');
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function dbClient(){return window.stockEaseSupabase||null}
+function session(){return window.stockEaseSession||null}
+
+function save(){
+  localStorage.setItem('se_products',JSON.stringify(products));
+  localStorage.setItem('se_transactions',JSON.stringify(legacyTransactions));
+}
+
+function state(p){
+  if(p.stock<=0)return ['Out of stock','out'];
+  if(p.stock<=Math.max(1,Math.floor(threshold/2)))return ['Critical','critical'];
+  if(p.stock<=threshold)return ['Low stock','low'];
+  return ['In stock','safe'];
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+  document.getElementById('pageTitle').textContent=({
+    pos:'Point of Sale',inventory:'Inventory',transactions:'Transactions',
+    employees:'Employees',profit:'Profit & Forecast',account:'Account'
+  }[id]||'Dashboard');
+  render();
+  if(id==='employees') window.loadStockEaseEmployees?.();
+}
+
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+function render(){
+  let units=products.reduce((sum,p)=>sum+Number(p.stock||0),0);
+  let low=products.filter(p=>p.stock>0&&p.stock<=threshold).length;
+  let today=transactions.filter(t=>new Date(t.date).toDateString()===new Date().toDateString());
+  let revenue=today.reduce((sum,t)=>sum+Number(t.total||0),0);
+
+  document.getElementById('hello').textContent='Hello, '+(settings.name||'there')+' 👋';
+  document.getElementById('avatar').textContent=(settings.name||'SE').split(' ').map(x=>x[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('sProducts').textContent=products.length;
+  document.getElementById('sUnits').textContent=units;
+  document.getElementById('sRevenue').textContent=money(revenue);
+  document.getElementById('sOrders').textContent=today.length+' completed sales';
+  document.getElementById('sLow').textContent=low;
+  document.getElementById('iProducts').textContent=products.length;
+  document.getElementById('iLow').textContent=low;
+  document.getElementById('iOut').textContent=products.filter(p=>p.stock<=0).length;
+  document.getElementById('iValue').textContent=money(products.reduce((sum,p)=>sum+p.stock*p.price,0));
+
+  renderInventory();
+  renderPOS();
+  renderTransactions();
+  renderDashboard();
+  renderProfit();
+
+  document.getElementById('ownerName').value=settings.name;
+  document.getElementById('storeName').value=settings.store;
+  document.getElementById('currency').value=settings.currency;
+  document.getElementById('threshold').value=threshold;
+
+  const addButton=document.getElementById('addProductBtn');
+  if(addButton) addButton.style.display=session()?.role==='ceo'?'':'none';
+}
+
+function renderDashboard(){
+  let alerts=products.filter(p=>p.stock<=threshold).sort((a,b)=>a.stock-b.stock).slice(0,5);
+  document.getElementById('alerts').innerHTML=alerts.map(p=>`
+    <div class="rowline"><div><b>${esc(p.name)}</b><div class="sub">${esc(p.sku)}</div></div>
+    <span class="pill ${state(p)[1]}">${p.stock} left</span></div>
+  `).join('')||'<div class="empty">All stock levels look good.</div>';
+
+  document.getElementById('recent').innerHTML=transactions.slice(0,5).map(t=>`
+    <div class="rowline"><div><b>${esc(t.id)}</b><div class="sub">${new Date(t.date).toLocaleString()} · ${esc(t.payment)}</div></div>
+    <b style="color:var(--green)">${money(t.total)}</b></div>
+  `).join('')||'<div class="empty">No sales yet. Make your first sale in POS.</div>';
+
+  let vals=Array(7).fill(0),labels=[];
+  for(let i=6;i>=0;i--){
+    let d=new Date();d.setDate(d.getDate()-i);
+    labels.push(d.toLocaleDateString('en',{weekday:'short'}));
+    transactions.filter(t=>new Date(t.date).toDateString()===d.toDateString())
+      .forEach(t=>vals[6-i]+=Number(t.total||0));
+  }
+  let max=Math.max(1,...vals);
+  document.getElementById('salesBars').innerHTML=vals.map((v,i)=>`
+    <div class="barcol"><div class="bar ${i===6?'today':''}" style="height:${Math.max(4,v/max*82)}px"></div>${labels[i]}</div>
+  `).join('');
+}
+
+function renderInventory(){
+  let q=(document.getElementById('invSearch')?.value||'').toLowerCase();
+  let arr=products.filter(p=>(p.name+' '+p.sku).toLowerCase().includes(q))
+    .filter(p=>stockFilter==='all'||(stockFilter==='low'&&p.stock>0&&p.stock<=threshold)||(stockFilter==='out'&&p.stock<=0));
+  arr.sort((a,b)=>sortBy==='stock'?a.stock-b.stock:sortBy==='price'?b.price-a.price:a.name.localeCompare(b.name));
+
+  const isCEO=session()?.role==='ceo';
+  document.getElementById('invRows').innerHTML=arr.map(p=>`
+    <tr>
+      <td><b>${esc(p.name)}</b><div class="sub">${esc(p.sku)}</div></td>
+      <td>${money(p.price)}</td>
+      <td>${p.purchaseCost==null?'—':money(p.purchaseCost)}</td>
+      <td><b>${p.stock}</b></td>
+      <td><span class="pill ${state(p)[1]}">${state(p)[0]}</span></td>
+      <td><div class="actions">
+        <button class="mini" onclick="adjustStock('${esc(p.id)}','in')">Stock In</button>
+        <button class="mini" onclick="adjustStock('${esc(p.id)}','out')">Stock Out</button>
+        ${isCEO?`<button class="mini" onclick="openProduct('${esc(p.id)}')">Edit</button><button class="mini" onclick="removeProduct('${esc(p.id)}')">×</button>`:''}
+      </div></td>
+    </tr>
+  `).join('')||'<tr><td colspan="6" class="empty">No products found.</td></tr>';
+}
+
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+  stockFilter=b.dataset.filter;
+  document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('on',x===b));
+  renderInventory();
+});
+document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
+  sortBy=b.dataset.sort;
+  document.querySelectorAll('[data-sort]').forEach(x=>x.classList.toggle('on',x===b));
+  renderInventory();
+});
+
+function openProduct(id=null){
+  if(session()?.role!=='ceo')return alert('Only the CEO can add or edit products.');
+  editId=id;
+  let p=products.find(x=>String(x.id)===String(id));
+  document.getElementById('modalTitle').textContent=p?'Edit product':'Add product';
+  document.getElementById('modalBody').innerHTML=`
+    <div class="field"><label>PRODUCT NAME</label><input id="pName" value="${p?esc(p.name):''}" placeholder="Product name"></div>
+    <div class="field"><label>SKU / CODE</label><input id="pSku" value="${p?esc(p.sku):''}" placeholder="SKU-0001"></div>
+    <div class="field"><label>SELLING PRICE (IDR)</label><input id="pPrice" type="number" min="0" value="${p?p.price:''}"></div>
+    <div class="field"><label>PURCHASE COST PER UNIT (IDR)</label><input id="pCost" type="number" min="0" value="${p&&p.purchaseCost!=null?p.purchaseCost:''}" placeholder="Enter supplier cost"></div>
+    <div class="field"><label>STOCK QUANTITY</label><input id="pStock" type="number" min="0" value="${p?p.stock:0}"></div>
+  `;
+  document.getElementById('modalSave').textContent='Save';
+  document.getElementById('modalSave').onclick=saveProduct;
+  document.getElementById('modal').classList.add('show');
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+
+async function saveProduct(){
+  const current=session(),db=dbClient();
+  if(!current||current.role!=='ceo')return alert('Only the CEO can manage products.');
+  let name=document.getElementById('pName').value.trim();
+  let sku=document.getElementById('pSku').value.trim();
+  let price=Number(document.getElementById('pPrice').value);
+  let purchaseCost=Number(document.getElementById('pCost').value);
+  let stock=Number(document.getElementById('pStock').value);
+
+  if(!name||!sku||!Number.isFinite(price)||price<0||document.getElementById('pCost').value===''||
+     !Number.isFinite(purchaseCost)||purchaseCost<0||!Number.isInteger(stock)||stock<0){
+    return alert('Enter a valid name, SKU, selling price, purchase cost, and whole-number stock quantity.');
+  }
+  if(products.some(p=>p.sku.toLowerCase()===sku.toLowerCase()&&String(p.id)!==String(editId)))
+    return alert('SKU already exists.');
+
+  const payload={
+    owner_id:current.store.owner_id,
+    store_id:current.store.id,
+    name,sku,price,cost_price:purchaseCost,stock
+  };
+
+  const saveButton=document.getElementById('modalSave');
+  saveButton.disabled=true;
+  try{
+    let result;
+    if(editId){
+      result=await db.from('products').update(payload).eq('id',editId).eq('store_id',current.store.id).select().single();
+    }else{
+      result=await db.from('products').insert(payload).select().single();
+    }
+    if(result.error)throw result.error;
+    const row=result.data;
+    const mapped={id:row.id,sku:row.sku,name:row.name,price:Number(row.price),purchaseCost:Number(row.cost_price),stock:Number(row.stock)};
+    if(editId)products=products.map(p=>String(p.id)===String(editId)?mapped:p);
+    else products.push(mapped);
+    save();
+    closeModal();
+    render();
+  }catch(err){
+    alert('Could not save product: '+err.message);
+  }finally{
+    saveButton.disabled=false;
+  }
+}
+
+async function adjustStock(id,direction){
+  const db=dbClient(),current=session();
+  if(!db||!current)return alert('Please log in first.');
+  const p=products.find(x=>String(x.id)===String(id));
+  if(!p)return;
+
+  const label=direction==='in'?'Stock In':'Stock Out';
+  const raw=prompt(`${label}: Enter quantity for ${p.name}`, '1');
+  if(raw===null)return;
+  const quantity=Number(raw);
+  if(!Number.isInteger(quantity)||quantity<=0){
+    alert('Please enter a whole number greater than zero.');
+    return;
+  }
+  if(direction==='out'&&quantity>Number(p.stock)){
+    alert(`Not enough stock. Only ${p.stock} units are available.`);
+    return;
+  }
+
+  const delta=direction==='in'?quantity:-quantity;
+  try{
+    // Uses the existing store-aware RPC so stock changes remain atomic.
+    const {error}=await db.rpc('adjust_product_stock',{
+      p_product_id:p.id,
+      p_delta:delta
+    });
+    if(error)throw error;
+    p.stock=Number(p.stock)+delta;
+    save();
+    render();
+  }catch(err){
+    alert(`Could not record ${label.toLowerCase()}: `+err.message);
+  }
+}
+
+async function removeProduct(id){
+  const current=session(),db=dbClient();
+  if(!current||current.role!=='ceo')return alert('Only the CEO can delete products.');
+  let p=products.find(x=>String(x.id)===String(id));
+  if(!p)return;
+  if(!confirm('Delete '+p.name+'?'))return;
+  try{
+    const {error}=await db.from('products').delete().eq('id',p.id).eq('store_id',current.store.id);
+    if(error)throw error;
+    products=products.filter(x=>String(x.id)!==String(id));
+    delete cart[id];
+    save();
+    render();
+  }catch(err){
+    alert('Could not delete product: '+err.message);
+  }
+}
+
+function renderPOS(){
+  let q=(document.getElementById('posSearch')?.value||'').toLowerCase();
+  let arr=products.filter(p=>(p.name+' '+p.sku).toLowerCase().includes(q));
+  document.getElementById('posProducts').innerHTML=arr.map(p=>`
+    <div class="rowline">
+      <div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.sku)} · ${p.stock} available</div><b style="color:var(--blue)">${money(p.price)}</b></div>
+      <div class="actions">
+        <button class="mini" onclick="cartChange('${esc(p.id)}',-1)">−</button>
+        <b style="padding:7px">${cart[p.id]||0}</b>
+        <button class="mini" onclick="cartChange('${esc(p.id)}',1)" ${p.stock<=0||cart[p.id]>=p.stock?'disabled':''}>＋</button>
+      </div>
+    </div>
+  `).join('')||'<div class="empty">No products match.</div>';
+
+  let lines=products.filter(p=>cart[p.id]);
+  document.getElementById('cartLines').innerHTML=lines.map(p=>`
+    <div class="rowline"><span>${esc(p.name)} × ${cart[p.id]}</span><b>${money(p.price*cart[p.id])}</b></div>
+  `).join('')||'<div class="empty">Your cart is empty.</div>';
+  document.getElementById('cartCount').textContent=lines.reduce((sum,p)=>sum+cart[p.id],0);
+  document.getElementById('cartTotal').textContent=money(lines.reduce((sum,p)=>sum+p.price*cart[p.id],0));
+}
+
+function cartChange(id,d){
+  let p=products.find(x=>String(x.id)===String(id));
+  if(!p)return;
+  let n=(cart[id]||0)+d;
+  if(n<0)return;
+  if(n>p.stock)return alert('Not enough stock available.');
+  if(n===0)delete cart[id];else cart[id]=n;
+  renderPOS();
+}
+
+function clearCart(){cart={};renderPOS()}
+
+function checkout(){
+  let lines=products.filter(p=>cart[p.id]);
+  if(!lines.length)return alert('Cart is empty.');
+  let total=lines.reduce((sum,p)=>sum+p.price*cart[p.id],0);
+  document.getElementById('modalTitle').textContent='Complete sale';
+  document.getElementById('modalBody').innerHTML=`
+    <p class="muted small">Total payment: <b>${money(total)}</b></p>
+    <div class="field"><label>PAYMENT METHOD</label>
+      <select id="paymentMethod"><option value="CASH">Cash</option><option value="QRIS">QRIS</option><option value="CARD">Card</option></select>
+    </div>
+  `;
+  document.getElementById('modalSave').textContent='Confirm payment';
+  document.getElementById('modalSave').onclick=async()=>{
+    const current=session(),db=dbClient(),method=document.getElementById('paymentMethod').value;
+    const button=document.getElementById('modalSave');
+    if(!current||!db)return alert('Please log in before checking out.');
+    button.disabled=true;
+    try{
+      const {data,error}=await db.rpc('checkout_store_sale',{
+        p_items:lines.map(p=>({product_id:p.id,quantity:cart[p.id]})),
+        p_payment_method:method
+      });
+      if(error)throw error;
+
+      cart={};
+      await loadSharedData();
+      closeModal();
+      render();
+      showPage('transactions');
+      const created=transactions.find(t=>t.dbId===data);
+      if(created)viewReceipt(created.id);
+      else alert('Sale completed successfully.');
+    }catch(err){
+      alert('Checkout failed: '+err.message);
+    }finally{
+      button.disabled=false;
+    }
+  };
+  document.getElementById('modal').classList.add('show');
+}
+
+function renderProfit(){
+  const since=new Date();since.setDate(since.getDate()-29);since.setHours(0,0,0,0);
+  const recent=transactions.filter(t=>new Date(t.date)>=since);
+  const metrics=new Map(products.map(p=>[p.id,{units:0,revenue:0,cost:0,profit:0,hasCost:p.purchaseCost!=null}]));
+  let gross=0,units=0;
+
+  recent.forEach(t=>(t.items||[]).forEach(i=>{
+    let m=metrics.get(i.productId);
+    if(!m){m={units:0,revenue:0,cost:0,profit:0,hasCost:i.purchaseCost!=null};metrics.set(i.productId,m)}
+    m.units+=Number(i.qty)||0;
+    m.revenue+=(Number(i.price)||0)*(Number(i.qty)||0);
+    units+=Number(i.qty)||0;
+    if(i.purchaseCost!=null){
+      let c=Number(i.purchaseCost)||0;
+      m.cost+=c*(Number(i.qty)||0);
+      m.profit+=((Number(i.price)||0)-c)*(Number(i.qty)||0);
+      gross+=((Number(i.price)||0)-c)*(Number(i.qty)||0);
+    }
+  }));
+
+  const ranked=products.filter(p=>p.purchaseCost!=null).map(p=>({
+    p,...(metrics.get(p.id)||{units:0,revenue:0,cost:0,profit:0})
+  })).sort((a,b)=>b.profit-a.profit);
+
+  const row=x=>`<tr><td><b>${esc(x.p.name)}</b><div class="sub">${esc(x.p.sku)}</div></td><td>${x.units}</td><td><b style="color:${x.profit>=0?'var(--green)':'var(--red)'}">${money(x.profit)}</b></td></tr>`;
+  document.getElementById('pfTop').innerHTML=ranked.slice(0,5).map(row).join('')||'<tr><td colspan="3" class="empty">Add purchase costs and record sales to see rankings.</td></tr>';
+  document.getElementById('pfBottom').innerHTML=ranked.slice(-5).reverse().map(row).join('')||'<tr><td colspan="3" class="empty">No profit data yet.</td></tr>';
+  document.getElementById('pfGross').textContent=money(gross);
+  document.getElementById('pfUnits').textContent=units;
+  document.getElementById('pfCosted').textContent=products.filter(p=>p.purchaseCost!=null).length;
+
+  let budget=0;
+  let recs=products.map(p=>{
+    let m=metrics.get(p.id)||{units:0,profit:0};
+    let daily=m.units/30,forecast=Math.ceil(daily*30);
+    let profitPerUnit=p.purchaseCost==null?null:p.price-p.purchaseCost;
+    let profitRank=ranked.findIndex(x=>x.p.id===p.id);
+    let isTop=profitRank>=0&&profitRank<Math.max(1,Math.ceil(ranked.length*0.25));
+    let isWeak=profitPerUnit!=null&&(profitPerUnit<=0||(m.profit<=0&&m.units>0));
+    let buffer=isTop?1.25:(isWeak?0.8:1.0);
+    let target=Math.ceil(forecast*buffer),buy=Math.max(0,target-p.stock);
+    let guidance=p.purchaseCost==null?'Add purchase cost':buy===0?'No purchase needed':isTop?'Prioritize':isWeak?'Reduce / review':'Buy to demand';
+    if(p.purchaseCost!=null)budget+=buy*p.purchaseCost;
+    return {p,forecast,buy,cost:p.purchaseCost==null?null:buy*p.purchaseCost,guidance,profitPerUnit};
+  }).sort((a,b)=>{
+    let ap=a.profitPerUnit??-Infinity,bp=b.profitPerUnit??-Infinity;
+    return bp-ap||b.forecast-a.forecast;
+  });
+
+  document.getElementById('pfBudget').textContent=money(budget);
+  document.getElementById('pfRecs').innerHTML=recs.map(r=>`
+    <tr><td><b>${esc(r.p.name)}</b><div class="sub">${esc(r.p.sku)}</div></td>
+    <td>${r.forecast} units</td><td>${r.p.stock}</td><td><b>${r.buy} units</b></td>
+    <td>${r.cost==null?'—':money(r.cost)}</td>
+    <td><span class="pill ${r.guidance==='Prioritize'?'safe':r.guidance==='Add purchase cost'?'low':'safe'}">${r.guidance}</span></td></tr>
+  `).join('')||'<tr><td colspan="6" class="empty">Add products to get recommendations.</td></tr>';
+}
+
+function renderTransactions(){
+  let q=(document.getElementById('trxSearch')?.value||'').toLowerCase();
+  let now=new Date(),from=null;
+  if(period==='day')from=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(period==='week'){from=new Date(now);from.setDate(now.getDate()-6);from.setHours(0,0,0,0)}
+  if(period==='month')from=new Date(now.getFullYear(),now.getMonth(),1);
+
+  let arr=transactions.filter(t=>(!from||new Date(t.date)>=from)&&
+    (payFilter==='ALL'||t.payment===payFilter)&&t.id.toLowerCase().includes(q));
+  let rev=arr.reduce((sum,t)=>sum+t.total,0);
+  let units=arr.reduce((sum,t)=>sum+(t.items||[]).reduce((n,x)=>n+x.qty,0),0);
+
+  document.getElementById('tRevenue').textContent=money(rev);
+  document.getElementById('tOrders').textContent=arr.length;
+  document.getElementById('tUnits').textContent=units;
+  document.getElementById('tAov').textContent=money(arr.length?rev/arr.length:0);
+  document.getElementById('trxRows').innerHTML=arr.map(t=>`
+    <tr><td><b>${esc(t.id)}</b></td><td>${new Date(t.date).toLocaleString()}</td>
+    <td><span class="pill safe">${esc(t.payment)}</span></td><td><b>${money(t.total)}</b></td>
+    <td><button class="mini" onclick="viewReceipt('${esc(t.id)}')">Receipt</button></td></tr>
+  `).join('')||'<tr><td colspan="5" class="empty">No transactions found.</td></tr>';
+}
+
+document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{
+  period=b.dataset.period;
+  document.querySelectorAll('[data-period]').forEach(x=>x.classList.toggle('on',x===b));
+  renderTransactions();
+});
+document.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{
+  payFilter=b.dataset.pay;
+  document.querySelectorAll('[data-pay]').forEach(x=>x.classList.toggle('on',x===b));
+  renderTransactions();
+});
+
+function viewReceipt(id){
+  let t=transactions.find(x=>String(x.id)===String(id));
+  if(!t)return;
+  document.getElementById('modalTitle').textContent='Sales receipt · '+t.id;
+  document.getElementById('modalBody').innerHTML=`
+    <div class="receipt"><b>${esc(settings.store)}</b>
+      <div class="sub">${new Date(t.date).toLocaleString()}</div>
+      <hr style="border:0;border-top:1px dashed var(--line)">
+      ${(t.items||[]).map(i=>`<div class="rowline"><span>${esc(i.name)} × ${i.qty}</span><b>${money(i.qty*i.price)}</b></div>`).join('')}
+      <div class="rowline"><b>Payment · ${esc(t.payment)}</b><b>${money(t.total)}</b></div>
+      <div class="small muted">Thank you for your purchase.</div>
+    </div>
+  `;
+  document.getElementById('modalSave').textContent='Close';
+  document.getElementById('modalSave').onclick=closeModal;
+  document.getElementById('modal').classList.add('show');
+}
+
+function exportCSV(){
+  let rows=[['Transaction ID','Date','Payment','Product','SKU','Quantity','Unit Price','Subtotal']];
+  transactions.forEach(t=>(t.items||[]).forEach(i=>rows.push([
+    t.id,t.date,t.payment,i.name,i.sku||'',i.qty,i.price,i.qty*i.price
+  ])));
+  let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  let blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  let url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='stockease-transactions.csv';a.click();URL.revokeObjectURL(url);
+}
+
+async function saveSettings(){
+  const current=session(),db=dbClient();
+  const message=document.getElementById('settingsMsg');
+  const saveButtons=[...document.querySelectorAll('#account button.primary')];
+  const nextName=document.getElementById('storeName').value.trim();
+  const nextCurrency=document.getElementById('currency').value;
+  const nextThreshold=Math.max(0,Number(document.getElementById('threshold').value)||0);
+
+  if(!current||current.role!=='ceo'||!db){
+    message.style.display='block';
+    message.textContent='Only the CEO can save shared store settings.';
+    return;
+  }
+  if(!nextName){
+    message.style.display='block';
+    message.textContent='Store name cannot be empty.';
+    return;
+  }
+
+  saveButtons.forEach(b=>b.disabled=true);
+  message.style.display='block';
+  message.textContent='Saving shared store settings…';
+  try{
+    const {data,error}=await db.from('stores')
+      .update({name:nextName,currency:nextCurrency})
+      .eq('id',current.store.id)
+      .select('id,name,join_code,currency')
+      .single();
+    if(error)throw error;
+
+    current.store.name=data.name;
+    current.store.currency=data.currency||'IDR';
+    window.stockEaseSession={...current,store:current.store};
+    settings={
+      ...settings,
+      name:document.getElementById('ownerName').value.trim()||'Store Owner',
+      store:data.name,
+      currency:data.currency||'IDR',
+      threshold:nextThreshold
+    };
+    threshold=nextThreshold;
+    localStorage.setItem('se_settings',JSON.stringify(settings));
+    message.textContent='Store name and currency saved to Supabase for everyone in this store.';
+    render();
+  }catch(err){
+    console.error('Could not save shared store settings:',err);
+    message.textContent='Could not save settings: '+(err.message||'Unknown error')+'. Check the stores table migration and CEO update policy.';
+  }finally{
+    saveButtons.forEach(b=>b.disabled=false);
+  }
+}
+
+function resetDemo(){
+  alert('Demo reset is disabled for connected stores. Manage products from Inventory instead.');
+}
+
+async function loadSharedData(){
+  const db=dbClient(),current=session();
+  if(!db||!current?.store?.id)return;
+  if(syncing)return;
+  syncing=true;
+
+  try{
+    let {data:rows,error}=await db.from('products')
+      .select('id,owner_id,store_id,sku,name,price,cost_price,stock')
+      .eq('store_id',current.store.id)
+      .order('name',{ascending:true});
+    if(error)throw error;
+
+    // Import only a catalogue explicitly saved by this CEO, never the built-in demo seed.
+    // An empty database must never cause an employee browser to erase its local catalogue.
+    const databaseHasProducts=(rows||[]).length>0;
+    const shouldImportCEOData=!databaseHasProducts&&current.role==='ceo'&&hasSavedProductCatalogue&&products.length>0;
+
+    if(shouldImportCEOData){
+      const payload=products.map(p=>({
+        owner_id:current.store.owner_id,
+        store_id:current.store.id,
+        sku:p.sku,
+        name:p.name,
+        price:Number(p.price)||0,
+        // The database requires a cost value; zero is treated as unknown in profit reports.
+        cost_price:Number(p.purchaseCost??0),
+        stock:Number(p.stock)||0
+      }));
+      const inserted=await db.from('products').insert(payload)
+        .select('id,owner_id,store_id,sku,name,price,cost_price,stock');
+      if(inserted.error)throw inserted.error;
+      rows=inserted.data||[];
+    }
+
+    if(databaseHasProducts||shouldImportCEOData){
+      products=(rows||[]).map(p=>({
+        id:p.id,sku:p.sku,name:p.name,price:Number(p.price),
+        purchaseCost:Number(p.cost_price)>0?Number(p.cost_price):null,
+        stock:Number(p.stock)
+      }));
+      localStorage.setItem('se_products',JSON.stringify(products));
+    }else if(current.role==='employee'){
+      console.warn("StockEase: shared catalogue is empty. Preserving this browser's local products; ask the CEO to import the catalogue.");
+    }else{
+      // CEO has no saved catalogue and the database is empty: start with an empty store,
+      // rather than uploading the built-in demonstration products as real inventory.
+      products=[];
+      localStorage.setItem('se_products','[]');
+    }
+
+    const {data:trxRows,error:trxError}=await db.from('transactions')
+      .select('id,total_amount,payment_method,created_at')
+      .eq('store_id',current.store.id)
+      .order('created_at',{ascending:false});
+    if(trxError)throw trxError;
+
+    const trxIds=(trxRows||[]).map(t=>t.id);
+    let itemRows=[];
+    if(trxIds.length){
+      const result=await db.from('transaction_items')
+        .select('transaction_id,product_id,product_name,quantity,selling_price,cost_price')
+        .in('transaction_id',trxIds);
+      if(result.error)throw result.error;
+      itemRows=result.data||[];
+    }
+
+    const productById=new Map(products.map(p=>[String(p.id),p]));
+    const shared=(trxRows||[]).map(t=>{
+      const items=itemRows.filter(i=>i.transaction_id===t.id).map(i=>{
+        const product=productById.get(String(i.product_id));
+        return {
+          productId:i.product_id,
+          name:i.product_name,
+          sku:product?.sku||'',
+          qty:Number(i.quantity),
+          price:Number(i.selling_price),
+          purchaseCost:Number(i.cost_price)>0?Number(i.cost_price):null
+        };
+      });
+      return {
+        id:'TRX-'+String(t.id).slice(0,8).toUpperCase(),
+        dbId:t.id,
+        date:t.created_at,
+        payment:t.payment_method,
+        total:Number(t.total_amount),
+        items
+      };
+    });
+
+    // Keep this browser's older local transactions visible without re-importing
+    // them or deducting their stock a second time.
+    transactions=current.role==='ceo'
+      ? [...legacyTransactions,...shared].filter((t,i,a)=>a.findIndex(x=>x.id===t.id)===i)
+      : shared;
+
+    remoteReady=true;
+    render();
+  }catch(err){
+    console.error('StockEase sync failed:',err);
+    alert('Could not sync StockEase data: '+err.message);
+  }finally{
+    syncing=false;
+  }
+}
+
+window.addEventListener('stockease:ready',()=>{
+  const current=session();
+  if(current){
+    settings.name=current.user?.user_metadata?.full_name||current.user?.email?.split('@')[0]||settings.name;
+    settings.store=current.store?.name||settings.store;
+    settings.currency=current.store?.currency||'IDR';
+    localStorage.setItem('se_settings',JSON.stringify(settings));
+    loadSharedData();
+    render();
+  }
+});
+
+render();
+
+</script><script type="module" src="/src/supabase-global.js"></script></body></html>
