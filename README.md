@@ -1,41 +1,63 @@
-# StockEase — Fleet-inspired Web Edition
+# StockEase — Inventory Management & Point of Sale
 
-A mobile-friendly web adaptation of the workflow found in the supplied Fleet-VC project, retaining StockEase's light visual style.
+StockEase is a mobile-friendly, web-based inventory management and point-of-sale application designed to help small businesses manage products, monitor stock levels, process sales, and track transactions through a clean and intuitive interface.
 
-## Included workflows
+## Features
 
-- Dashboard: sales totals, order counts, units sold, sales overview and low-stock alerts.
-- Point of Sale: product search, cart quantity controls, stock validation, checkout and payment method selection (Cash, QRIS, Card).
-- Inventory: add/edit/delete products, stock adjustments, search, low/out-of-stock filters and sorting.
-- Transactions: date/payment filters, transaction search, sales summary and itemized receipt details.
-- CSV export of transaction line items.
-- Account/store settings: profile/store name, display currency and low-stock threshold.
+- **Dashboard:** View sales totals, order counts, units sold, sales overview, and low-stock alerts.
+- **Point of Sale:** Search products, manage cart quantities, validate stock availability, process checkout, and select payment methods (Cash, QRIS, Card).
+- **Inventory Management:** Add, edit, and delete products; adjust stock; search inventory; filter low-stock and out-of-stock products; and sort products.
+- **Transaction Management:** View transaction history, filter by date and payment method, search transactions, review sales summaries, and view itemized receipts.
+- **CSV Export:** Export transaction line items for external reporting and record-keeping.
+- **Account & Store Settings:** Manage profile information, store name, display currency, and low-stock threshold.
 
-## Run locally
+## Technologies
 
-Requirements: Node.js 18+ and npm.
+- HTML
+- CSS
+- JavaScript
+- Vite
+- Supabase
+
+## Run Locally
+
+**Requirements:** Node.js 18+ and npm.
+
+1. Clone the repository.
+2. Install dependencies:
 
 ```bash
 npm install
+```
+
+3. Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite (usually http://localhost:5173).
+4. Open the local URL provided by Vite, usually `http://localhost:5173`.
 
-To create a production build:
+### Production Build
+
+To create and preview a production build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Important prototype limitations
+## Configuration
 
-- This is a browser-based web adaptation, not the original Expo/React Native app.
-- Data and settings are stored in the current browser's localStorage. They persist across reloads in that browser, but are not synced between devices and can be cleared with browser data.
-- There is no server database, real user authentication, multi-user access, real payment gateway, or Fleet-VC-style offline sync queue/backend API.
-- Cash, QRIS and Card are recorded as payment-method labels only. No money is actually charged.
-- USD display uses a fixed illustrative conversion rate (IDR 16,000 per USD), not a live exchange rate.
-- The demo begins with sample products. Resetting browser storage or using a different browser starts a separate local dataset.
+StockEase uses Supabase for database connectivity and application data management.
 
-For a production system, connect a backend/database, secure authentication, role-based access, and a real payment provider before using it for business transactions.
+Configure your Supabase project credentials using the appropriate environment variables before running the application.
+
+Never commit private credentials, service-role keys, or other sensitive configuration values to the repository.
+
+## Notes & Limitations
+
+- StockEase is a browser-based web application.
+- Displayed USD values use a fixed illustrative conversion rate of IDR 16,000 per USD, rather than a live exchange rate.
+- Cash, QRIS, and Card are recorded as payment-method labels; no actual payment is processed through a payment gateway.
+- A production deployment requires appropriate Supabase authentication, database security policies, and configuration.
