@@ -19,7 +19,7 @@
 <div class="card"><div class="cardhead"><h3>Recent transactions</h3><button class="mini" onclick="showPage('transactions')">See history →</button></div><div id="recent"></div></div>
 </section>
 <section class="page" id="pos"><div class="pagehead"><h2>Point of Sale</h2><p>Select products, build a cart, and record a payment.</p></div><div class="card"><div class="cardhead"><h3>Product catalogue</h3><input class="search" id="posSearch" placeholder="Search product or SKU…" oninput="renderPOS()"></div><div id="posProducts"></div></div><div class="card"><div class="cardhead"><h3>Current cart</h3><button class="mini" onclick="clearCart()">Clear cart</button></div><div id="cartLines"></div><div class="cartbar"><div><div class="small">TOTAL · <span id="cartCount">0</span> UNITS</div><b id="cartTotal">Rp0</b></div><button style="background:white;color:var(--blue)" onclick="checkout()">Checkout →</button></div></div></section>
-<section class="page" id="inventory"><div class="welcome"><div><h2>Inventory management</h2><p>Manage products, quantities, and stock alerts.</p></div><button class="primary" id="addProductBtn" onclick="openProduct()">＋ Add product</button></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Products</div><div class="statnum" id="iProducts">0</div></div><div class="stat"><div class="stathead">Low stock</div><div class="statnum" id="iLow">0</div></div><div class="stat"><div class="stathead">Out of stock</div><div class="statnum" id="iOut">0</div></div><div class="stat"><div class="stathead">Inventory value</div><div class="statnum" id="iValue">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>Products</h3><input class="search" id="invSearch" placeholder="Search name or SKU…" oninput="renderInventory()"></div><div class="filters" id="stockFilters"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="low">Low stock</button><button class="chip" data-filter="out">Out of stock</button></div><div class="filters"><span class="muted small">Sort:</span><button class="chip on" data-sort="name">Name</button><button class="chip" data-sort="stock">Stock</button><button class="chip" data-sort="price">Price</button></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>SELL PRICE</th><th>BUY COST</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="invRows"></tbody></table></div></div></section>
+<section class="page" id="inventory"><div class="welcome"><div><h2>Inventory management</h2><p>Manage products, quantities, and stock alerts.</p></div><button class="primary" id="addProductBtn" onclick="openProduct()">＋ Add product</button></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Products</div><div class="statnum" id="iProducts">0</div></div><div class="stat"><div class="stathead">Low stock</div><div class="statnum" id="iLow">0</div></div><div class="stat"><div class="stathead">Out of stock</div><div class="statnum" id="iOut">0</div></div><div class="stat"><div class="stathead">Inventory value</div><div class="statnum" id="iValue">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>Products</h3><input class="search" id="invSearch" placeholder="Search name or SKU…" oninput="renderInventory()"></div><div class="filters" id="stockFilters"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="low">Low stock</button><button class="chip" data-filter="out">Out of stock</button></div><div class="filters"><label class="muted small" for="categoryFilter">Category:</label><select class="search" id="categoryFilter" onchange="setCategoryFilter(this.value)" style="min-width:160px;padding:8px 10px"><option value="all">All categories</option></select><span class="muted small">Sort:</span><button class="chip on" data-sort="name">Name</button><button class="chip" data-sort="stock">Stock</button><button class="chip" data-sort="price">Price</button></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>SELL PRICE</th><th>BUY COST</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="invRows"></tbody></table></div></div></section>
 <section class="page" id="transactions"><div class="pagehead"><h2>Transaction history</h2><p>Review sales, payment methods, and receipts.</p></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Sales total</div><div class="statnum" id="tRevenue">Rp0</div></div><div class="stat"><div class="stathead">Orders</div><div class="statnum" id="tOrders">0</div></div><div class="stat"><div class="stathead">Units sold</div><div class="statnum" id="tUnits">0</div></div><div class="stat"><div class="stathead">Average order</div><div class="statnum" id="tAov">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>All transactions</h3><input class="search" id="trxSearch" placeholder="Search transaction ID…" oninput="renderTransactions()"></div><div class="filters" id="periodFilters"><button class="chip on" data-period="all">All time</button><button class="chip" data-period="day">Today</button><button class="chip" data-period="week">7 days</button><button class="chip" data-period="month">This month</button></div><div class="filters" id="payFilters"><button class="chip on" data-pay="ALL">All payments</button><button class="chip" data-pay="CASH">Cash</button><button class="chip" data-pay="QRIS">QRIS</button><button class="chip" data-pay="CARD">Card</button></div><div class="tablewrap"><table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>PAYMENT</th><th>TOTAL</th><th>DETAIL</th></tr></thead><tbody id="trxRows"></tbody></table></div><div class="toolbar" style="margin-top:12px"><button class="secondary" onclick="exportCSV()">↓ Export CSV</button></div></div></section>
 <section class="page" id="employees"><div class="pagehead"><h2>Employee management</h2><p>View people who have access to this store and manage their membership.</p></div><div class="card"><div class="cardhead"><div><h3>Your team</h3><div class="sub">Only the CEO can manage store members.</div></div><button class="secondary" onclick="window.loadStockEaseEmployees?.()">↻ Refresh</button></div><div id="employeeMessage" class="notice" style="display:none"></div><div class="tablewrap"><table><thead><tr><th>USER ID</th><th>ROLE</th><th>JOINED</th><th>ACTION</th></tr></thead><tbody id="employeeRows"><tr><td colspan="4" class="empty">Open this page to load employees.</td></tr></tbody></table></div><p class="sub">Names and email addresses are not currently stored in a public profile table, so members are identified by their account ID.</p></div></section>
 <section class="page" id="profit"><div class="pagehead"><h2>Profit & stock forecast</h2><p>Use recorded sales and product costs to guide your next stock purchase.</p></div><div class="notice" style="background:var(--bluebg);color:var(--blue)">Forecasts use the last 30 days of recorded sales. They are estimates, not guarantees. Products without a purchase cost are excluded from profit rankings.</div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Gross profit · last 30 days</div><div class="statnum" id="pfGross">Rp0</div><div class="statnote">From sales with recorded cost</div></div><div class="stat"><div class="stathead">Units sold · last 30 days</div><div class="statnum" id="pfUnits">0</div><div class="statnote">Recorded item quantities</div></div><div class="stat"><div class="stathead">Products with cost data</div><div class="statnum" id="pfCosted">0</div><div class="statnote">Ready for profit analysis</div></div><div class="stat"><div class="stathead">Estimated restock budget</div><div class="statnum" id="pfBudget">Rp0</div><div class="statnote">For recommended quantities</div></div></div><div class="grid"><div class="card"><div class="cardhead"><h3>Most profitable products</h3><span class="pill safe">Top performers</span></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>UNITS SOLD</th><th>GROSS PROFIT</th></tr></thead><tbody id="pfTop"></tbody></table></div></div><div class="card"><div class="cardhead"><h3>Least profitable products</h3><span class="pill low">Review purchase</span></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>UNITS SOLD</th><th>GROSS PROFIT</th></tr></thead><tbody id="pfBottom"></tbody></table></div></div></div><div class="card"><div class="cardhead"><h3>Restocking recommendations</h3><small class="muted">Next 30 days · includes 20% safety stock</small></div><p class="sub">Recommendations balance forecast demand, current stock, and gross profit per unit. Low-profit products are not automatically discontinued; review demand and margins before deciding.</p><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>FORECAST DEMAND</th><th>CURRENT STOCK</th><th>SUGGESTED BUY</th><th>EST. COST</th><th>GUIDANCE</th></tr></thead><tbody id="pfRecs"></tbody></table></div></div></section>
@@ -63,11 +63,12 @@ const savedProducts = localStorage.getItem('se_products');
 const hasSavedProductCatalogue = savedProducts !== null;
 const savedTransactions = localStorage.getItem('se_transactions');
 
-let products = hasSavedProductCatalogue ? JSON.parse(savedProducts) : seedProducts.map(p=>({...p}));
+let products = (hasSavedProductCatalogue ? JSON.parse(savedProducts) : seedProducts.map(p=>({...p})))
+  .map(p=>({...p,category:String(p.category||'Uncategorized').trim()||'Uncategorized'}));
 let transactions = savedTransactions ? JSON.parse(savedTransactions) : [];
 let legacyTransactions = [...transactions];
 
-let cart={},editId=null,stockFilter='all',sortBy='name',period='all',payFilter='ALL';
+let cart={},editId=null,stockFilter='all',categoryFilter='all',sortBy='name',period='all',payFilter='ALL';
 let settings=JSON.parse(localStorage.getItem('se_settings')||'null')||{
   name:'Store Owner',store:'StockEase Demo Store',currency:'IDR',threshold:10
 };
@@ -171,14 +172,22 @@ function renderDashboard(){
 
 function renderInventory(){
   let q=(document.getElementById('invSearch')?.value||'').toLowerCase();
-  let arr=products.filter(p=>(p.name+' '+p.sku).toLowerCase().includes(q))
-    .filter(p=>stockFilter==='all'||(stockFilter==='low'&&p.stock>0&&p.stock<=threshold)||(stockFilter==='out'&&p.stock<=0));
+  const categorySelect=document.getElementById('categoryFilter');
+  const categories=[...new Set(products.map(p=>String(p.category||'Uncategorized').trim()||'Uncategorized'))].sort((a,b)=>a.localeCompare(b));
+  if(categorySelect){
+    categorySelect.innerHTML='<option value="all">All categories</option>'+categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    categorySelect.value=categories.includes(categoryFilter)||categoryFilter==='all'?categoryFilter:'all';
+    if(categorySelect.value!==categoryFilter)categoryFilter='all';
+  }
+  let arr=products.filter(p=>(p.name+' '+p.sku+' '+(p.category||'Uncategorized')).toLowerCase().includes(q))
+    .filter(p=>stockFilter==='all'||(stockFilter==='low'&&p.stock>0&&p.stock<=threshold)||(stockFilter==='out'&&p.stock<=0))
+    .filter(p=>categoryFilter==='all'||(p.category||'Uncategorized')===categoryFilter);
   arr.sort((a,b)=>sortBy==='stock'?a.stock-b.stock:sortBy==='price'?b.price-a.price:a.name.localeCompare(b.name));
 
   const isCEO=session()?.role==='ceo';
   document.getElementById('invRows').innerHTML=arr.map(p=>`
     <tr>
-      <td><b>${esc(p.name)}</b><div class="sub">${esc(p.sku)}</div></td>
+      <td><b>${esc(p.name)}</b><div class="sub">${esc(p.sku)} · ${esc(p.category||'Uncategorized')}</div></td>
       <td>${money(p.price)}</td>
       <td>${p.purchaseCost==null?'—':money(p.purchaseCost)}</td>
       <td><b>${p.stock}</b></td>
@@ -203,6 +212,8 @@ document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{
   renderInventory();
 });
 
+function setCategoryFilter(value){categoryFilter=value;renderInventory()}
+
 function openProduct(id=null){
   if(session()?.role!=='ceo')return alert('Only the CEO can add or edit products.');
   editId=id;
@@ -211,6 +222,7 @@ function openProduct(id=null){
   document.getElementById('modalBody').innerHTML=`
     <div class="field"><label>PRODUCT NAME</label><input id="pName" value="${p?esc(p.name):''}" placeholder="Product name"></div>
     <div class="field"><label>SKU / CODE</label><input id="pSku" value="${p?esc(p.sku):''}" placeholder="SKU-0001"></div>
+    <div class="field"><label>CATEGORY</label><input id="pCategory" list="categorySuggestions" value="${p?esc(p.category||'Uncategorized'):''}" placeholder="e.g. Food, Drinks, Accessories"><datalist id="categorySuggestions">${[...new Set(products.map(x=>x.category||'Uncategorized'))].sort().map(c=>`<option value="${esc(c)}"></option>`).join('')}</datalist></div>
     <div class="field"><label>SELLING PRICE (IDR)</label><input id="pPrice" type="number" min="0" value="${p?p.price:''}"></div>
     <div class="field"><label>PURCHASE COST PER UNIT (IDR)</label><input id="pCost" type="number" min="0" value="${p&&p.purchaseCost!=null?p.purchaseCost:''}" placeholder="Enter supplier cost"></div>
     <div class="field"><label>STOCK QUANTITY</label><input id="pStock" type="number" min="0" value="${p?p.stock:0}"></div>
@@ -227,6 +239,7 @@ async function saveProduct(){
   if(!current||current.role!=='ceo')return alert('Only the CEO can manage products.');
   let name=document.getElementById('pName').value.trim();
   let sku=document.getElementById('pSku').value.trim();
+  let category=document.getElementById('pCategory').value.trim()||'Uncategorized';
   let price=Number(document.getElementById('pPrice').value);
   let purchaseCost=Number(document.getElementById('pCost').value);
   let stock=Number(document.getElementById('pStock').value);
@@ -241,7 +254,7 @@ async function saveProduct(){
   const payload={
     owner_id:current.store.owner_id,
     store_id:current.store.id,
-    name,sku,price,cost_price:purchaseCost,stock
+    name,sku,category,price,cost_price:purchaseCost,stock
   };
 
   const saveButton=document.getElementById('modalSave');
@@ -255,7 +268,7 @@ async function saveProduct(){
     }
     if(result.error)throw result.error;
     const row=result.data;
-    const mapped={id:row.id,sku:row.sku,name:row.name,price:Number(row.price),purchaseCost:Number(row.cost_price),stock:Number(row.stock)};
+    const mapped={id:row.id,sku:row.sku,name:row.name,category:row.category||'Uncategorized',price:Number(row.price),purchaseCost:Number(row.cost_price),stock:Number(row.stock)};
     if(editId)products=products.map(p=>String(p.id)===String(editId)?mapped:p);
     else products.push(mapped);
     save();
@@ -323,10 +336,10 @@ async function removeProduct(id){
 
 function renderPOS(){
   let q=(document.getElementById('posSearch')?.value||'').toLowerCase();
-  let arr=products.filter(p=>(p.name+' '+p.sku).toLowerCase().includes(q));
+  let arr=products.filter(p=>(p.name+' '+p.sku+' '+(p.category||'Uncategorized')).toLowerCase().includes(q));
   document.getElementById('posProducts').innerHTML=arr.map(p=>`
     <div class="rowline">
-      <div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.sku)} · ${p.stock} available</div><b style="color:var(--blue)">${money(p.price)}</b></div>
+      <div style="flex:1"><b>${esc(p.name)}</b><div class="sub">${esc(p.category||'Uncategorized')} · ${esc(p.sku)} · ${p.stock} available</div><b style="color:var(--blue)">${money(p.price)}</b></div>
       <div class="actions">
         <button class="mini" onclick="cartChange('${esc(p.id)}',-1)">−</button>
         <b style="padding:7px">${cart[p.id]||0}</b>
@@ -581,7 +594,7 @@ async function loadSharedData(){
 
   try{
     let {data:rows,error}=await db.from('products')
-      .select('id,owner_id,store_id,sku,name,price,cost_price,stock')
+      .select('id,owner_id,store_id,sku,name,category,price,cost_price,stock')
       .eq('store_id',current.store.id)
       .order('name',{ascending:true});
     if(error)throw error;
@@ -597,20 +610,21 @@ async function loadSharedData(){
         store_id:current.store.id,
         sku:p.sku,
         name:p.name,
+        category:p.category||'Uncategorized',
         price:Number(p.price)||0,
         // The database requires a cost value; zero is treated as unknown in profit reports.
         cost_price:Number(p.purchaseCost??0),
         stock:Number(p.stock)||0
       }));
       const inserted=await db.from('products').insert(payload)
-        .select('id,owner_id,store_id,sku,name,price,cost_price,stock');
+        .select('id,owner_id,store_id,sku,name,category,price,cost_price,stock');
       if(inserted.error)throw inserted.error;
       rows=inserted.data||[];
     }
 
     if(databaseHasProducts||shouldImportCEOData){
       products=(rows||[]).map(p=>({
-        id:p.id,sku:p.sku,name:p.name,price:Number(p.price),
+        id:p.id,sku:p.sku,name:p.name,category:p.category||'Uncategorized',price:Number(p.price),
         purchaseCost:Number(p.cost_price)>0?Number(p.cost_price):null,
         stock:Number(p.stock)
       }));
