@@ -7,7 +7,7 @@
 @media(max-width:620px){.app{display:block}.sidebar{width:100%;padding:12px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:18px;margin:0}.navlabel,.sidebottom{display:none}.nav{display:flex;gap:2px}.nav button{width:auto;padding:9px;margin:0;font-size:0}.nav button span{font-size:16px}.main{padding:18px 13px}.top{margin-bottom:19px}h1{font-size:22px}.stats{gap:8px}.stat{padding:12px}.statnum{font-size:21px}.card{padding:13px}.welcome{align-items:flex-start}.welcome .primary{font-size:11px;padding:9px}.search{min-width:0;width:100%}.toolbar{width:100%}.toolbar .search{flex:1}.grid{gap:0}}
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand">Stock<span>Ease</span></div><nav class="nav">
-<button class="active" data-page="dashboard"><span>▦</span>Dashboard</button><button data-page="pos"><span>＋</span>New Sale</button><button data-page="inventory"><span>▤</span>Inventory</button><button data-page="transactions"><span>↕</span>Transactions</button><button data-page="employees" id="employeesNav" style="display:none"><span>♙</span>Employees</button><button data-page="profit"><span>⌁</span>Profit & Forecast</button><button data-page="account"><span>⚙</span>Account</button></nav><div class="sidebottom">Small business inventory<br>and point of sale</div></aside>
+<button class="active" data-page="dashboard"><span>▦</span>Dashboard</button><button data-page="pos"><span>＋</span>New Sale</button><button data-page="inventory"><span>▤</span>Inventory</button><button data-page="transactions"><span>↕</span>Transactions</button><button data-page="stockHistory"><span>◷</span>Stock History</button><button data-page="employees" id="employeesNav" style="display:none"><span>♙</span>Employees</button><button data-page="profit"><span>⌁</span>Profit & Forecast</button><button data-page="account"><span>⚙</span>Account</button></nav><div class="sidebottom">Small business inventory<br>and point of sale</div></aside>
 <main class="main"><header class="top"><div><div class="eyebrow">SMALL BUSINESS MANAGEMENT</div><h1 id="pageTitle">Dashboard</h1></div><div class="avatar" id="avatar">SE</div></header>
 <section class="page active" id="dashboard"><div class="welcome"><div><h2 id="hello">Good day 👋</h2><p>Here's your store performance at a glance.</p></div><button class="primary" onclick="showPage('pos')">＋ New sale</button></div>
 <div class="stats">
@@ -21,8 +21,44 @@
 <section class="page" id="pos"><div class="pagehead"><h2>Point of Sale</h2><p>Select products, build a cart, and record a payment.</p></div><div class="card"><div class="cardhead"><h3>Product catalogue</h3><input class="search" id="posSearch" placeholder="Search product or SKU…" oninput="renderPOS()"></div><div id="posProducts"></div></div><div class="card"><div class="cardhead"><h3>Current cart</h3><button class="mini" onclick="clearCart()">Clear cart</button></div><div id="cartLines"></div><div class="cartbar"><div><div class="small">TOTAL · <span id="cartCount">0</span> UNITS</div><b id="cartTotal">Rp0</b></div><button style="background:white;color:var(--blue)" onclick="checkout()">Checkout →</button></div></div></section>
 <section class="page" id="inventory"><div class="welcome"><div><h2>Inventory management</h2><p>Manage products, quantities, and stock alerts.</p></div><button class="primary" id="addProductBtn" onclick="openProduct()">＋ Add product</button></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Products</div><div class="statnum" id="iProducts">0</div></div><div class="stat"><div class="stathead">Low stock</div><div class="statnum" id="iLow">0</div></div><div class="stat"><div class="stathead">Out of stock</div><div class="statnum" id="iOut">0</div></div><div class="stat"><div class="stathead">Inventory value</div><div class="statnum" id="iValue">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>Products</h3><input class="search" id="invSearch" placeholder="Search name or SKU…" oninput="renderInventory()"></div><div class="filters" id="stockFilters"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="low">Low stock</button><button class="chip" data-filter="out">Out of stock</button></div><div class="filters"><label class="muted small" for="categoryFilter">Category:</label><select class="search" id="categoryFilter" onchange="setCategoryFilter(this.value)" style="min-width:160px;padding:8px 10px"><option value="all">All categories</option></select><span class="muted small">Sort:</span><button class="chip on" data-sort="name">Name</button><button class="chip" data-sort="stock">Stock</button><button class="chip" data-sort="price">Price</button></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>SELL PRICE</th><th>BUY COST</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="invRows"></tbody></table></div></div></section>
 <section class="page" id="transactions"><div class="pagehead"><h2>Transaction history</h2><p>Review sales, payment methods, and receipts.</p></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Sales total</div><div class="statnum" id="tRevenue">Rp0</div></div><div class="stat"><div class="stathead">Orders</div><div class="statnum" id="tOrders">0</div></div><div class="stat"><div class="stathead">Units sold</div><div class="statnum" id="tUnits">0</div></div><div class="stat"><div class="stathead">Average order</div><div class="statnum" id="tAov">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>All transactions</h3><input class="search" id="trxSearch" placeholder="Search transaction ID…" oninput="renderTransactions()"></div><div class="filters" id="periodFilters"><button class="chip on" data-period="all">All time</button><button class="chip" data-period="day">Today</button><button class="chip" data-period="week">7 days</button><button class="chip" data-period="month">This month</button></div><div class="filters" id="payFilters"><button class="chip on" data-pay="ALL">All payments</button><button class="chip" data-pay="CASH">Cash</button><button class="chip" data-pay="QRIS">QRIS</button><button class="chip" data-pay="CARD">Card</button></div><div class="tablewrap"><table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>PAYMENT</th><th>TOTAL</th><th>DETAIL</th></tr></thead><tbody id="trxRows"></tbody></table></div><div class="toolbar" style="margin-top:12px"><button class="secondary" onclick="exportCSV()">↓ Export CSV</button></div></div></section>
+<section class="page" id="stockHistory">
+  <div class="pagehead"><h2>Stock movement history</h2><p>Track every manual stock adjustment and POS deduction across your store.</p></div>
+  <div class="stats" style="margin-top:0">
+    <div class="stat"><div class="stathead">Total movements</div><div class="statnum" id="smTotal">0</div><div class="statnote">Recorded stock changes</div></div>
+    <div class="stat"><div class="stathead">Stock added</div><div class="statnum" id="smAdded">0</div><div class="statnote">Units received</div></div>
+    <div class="stat"><div class="stathead">Stock removed</div><div class="statnum" id="smRemoved">0</div><div class="statnote">Manual out + sales</div></div>
+    <div class="stat"><div class="stathead">Latest activity</div><div class="statnum" id="smLatest" style="font-size:16px">—</div><div class="statnote">Most recent recorded movement</div></div>
+  </div>
+  <div class="card">
+    <div class="cardhead"><div><h3>All stock movements</h3><div class="sub">History is recorded automatically when stock changes.</div></div><button class="secondary" onclick="loadStockMovements()">↻ Refresh</button></div>
+    <div class="toolbar" style="margin-bottom:12px">
+      <input class="search" id="smSearch" placeholder="Search product or user…" oninput="renderStockMovements()">
+      <select class="search" id="smType" onchange="renderStockMovements()"><option value="ALL">All movement types</option><option value="STOCK_IN">Stock In</option><option value="STOCK_OUT">Stock Out</option><option value="SALE">POS Sale</option></select>
+      <button class="secondary" onclick="exportStockMovementsCSV()">↓ Export CSV</button>
+    </div>
+    <div id="smMessage" class="sub" style="margin:0 0 10px"></div>
+    <div class="tablewrap"><table><thead><tr><th>DATE</th><th>PRODUCT</th><th>MOVEMENT</th><th>QUANTITY</th><th>STOCK BEFORE</th><th>STOCK AFTER</th><th>PERFORMED BY</th><th>REFERENCE</th></tr></thead><tbody id="smRows"><tr><td colspan="8" class="empty">Open this page to load stock history.</td></tr></tbody></table></div>
+  </div>
+</section>
 <section class="page" id="employees"><div class="pagehead"><h2>Employee management</h2><p>View people who have access to this store and manage their membership.</p></div><div class="card"><div class="cardhead"><div><h3>Your team</h3><div class="sub">Only the CEO can manage store members.</div></div><button class="secondary" onclick="window.loadStockEaseEmployees?.()">↻ Refresh</button></div><div id="employeeMessage" class="notice" style="display:none"></div><div class="tablewrap"><table><thead><tr><th>USER ID</th><th>ROLE</th><th>JOINED</th><th>ACTION</th></tr></thead><tbody id="employeeRows"><tr><td colspan="4" class="empty">Open this page to load employees.</td></tr></tbody></table></div><p class="sub">Names and email addresses are not currently stored in a public profile table, so members are identified by their account ID.</p></div></section>
-<section class="page" id="profit"><div class="pagehead"><h2>Profit & stock forecast</h2><p>Use recorded sales and product costs to guide your next stock purchase.</p></div><div class="notice" style="background:var(--bluebg);color:var(--blue)">Forecasts use the last 30 days of recorded sales. They are estimates, not guarantees. Products without a purchase cost are excluded from profit rankings.</div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Gross profit · last 30 days</div><div class="statnum" id="pfGross">Rp0</div><div class="statnote">From sales with recorded cost</div></div><div class="stat"><div class="stathead">Units sold · last 30 days</div><div class="statnum" id="pfUnits">0</div><div class="statnote">Recorded item quantities</div></div><div class="stat"><div class="stathead">Products with cost data</div><div class="statnum" id="pfCosted">0</div><div class="statnote">Ready for profit analysis</div></div><div class="stat"><div class="stathead">Estimated restock budget</div><div class="statnum" id="pfBudget">Rp0</div><div class="statnote">For recommended quantities</div></div></div><div class="grid"><div class="card"><div class="cardhead"><h3>Most profitable products</h3><span class="pill safe">Top performers</span></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>UNITS SOLD</th><th>GROSS PROFIT</th></tr></thead><tbody id="pfTop"></tbody></table></div></div><div class="card"><div class="cardhead"><h3>Least profitable products</h3><span class="pill low">Review purchase</span></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>UNITS SOLD</th><th>GROSS PROFIT</th></tr></thead><tbody id="pfBottom"></tbody></table></div></div></div><div class="card"><div class="cardhead"><h3>Restocking recommendations</h3><small class="muted">Next 30 days · includes 20% safety stock</small></div><p class="sub">Recommendations balance forecast demand, current stock, and gross profit per unit. Low-profit products are not automatically discontinued; review demand and margins before deciding.</p><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>FORECAST DEMAND</th><th>CURRENT STOCK</th><th>SUGGESTED BUY</th><th>EST. COST</th><th>GUIDANCE</th></tr></thead><tbody id="pfRecs"></tbody></table></div></div></section>
+<section class="page" id="profit">
+  <div class="pagehead"><h2>Profit & demand forecast</h2><p>Review recent sales, understand demand trends, and plan your next purchase.</p></div>
+  <div class="notice" style="background:var(--bluebg);color:var(--blue)">Sales are compared across two consecutive 30-day periods. Forecasts estimate the next 30 days using recent demand; reorder suggestions include a 20% safety buffer.</div>
+  <div class="stats" style="margin-top:0">
+    <div class="stat"><div class="stathead">Revenue · last 30 days</div><div class="statnum" id="pfRevenue">Rp0</div><div class="statnote">From completed sales</div></div>
+    <div class="stat"><div class="stathead">Units sold · last 30 days</div><div class="statnum" id="pfUnits">0</div><div class="statnote">Recorded item quantities</div></div>
+    <div class="stat"><div class="stathead">Gross profit · last 30 days</div><div class="statnum" id="pfGross">Rp0</div><div class="statnote">Only items with recorded purchase cost</div></div>
+    <div class="stat"><div class="stathead">Estimated restock budget</div><div class="statnum" id="pfBudget">Rp0</div><div class="statnote">For recommended quantities with cost data</div></div>
+  </div>
+  <div class="card">
+    <div class="cardhead"><div><h3>Demand trends & 30-day forecast</h3><div class="sub">Compares the latest 30 days with the 30 days before that.</div></div></div>
+    <div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>PREVIOUS 30D</th><th>LAST 30D</th><th>CHANGE</th><th>TREND</th><th>FORECAST · NEXT 30D</th></tr></thead><tbody id="pfTrends"></tbody></table></div>
+  </div>
+  <div class="card">
+    <div class="cardhead"><div><h3>Reorder recommendations</h3><div class="sub">Suggested buy = forecast demand + 20% safety stock − current stock, with a minimum of zero.</div></div></div>
+    <div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>FORECAST DEMAND</th><th>CURRENT STOCK</th><th>TARGET STOCK</th><th>SUGGESTED BUY</th><th>EST. COST</th><th>GUIDANCE</th></tr></thead><tbody id="pfRecs"></tbody></table></div>
+  </div>
+</section>
 <section class="page" id="account"><div class="pagehead"><h2>Account & store settings</h2><p>Manage your profile and inventory preferences.</p></div><div class="card"><h3>Profile</h3><div class="field"><label>DISPLAY NAME</label><input id="ownerName" value="Store Owner"></div><div class="field"><label>STORE NAME</label><input id="storeName" value="StockEase Demo Store"></div><button class="primary" onclick="saveSettings()">Save profile</button></div><div class="card"><div class="cardhead"><div><h3>Employee invite code</h3><p class="sub">Share this code only with people you want to invite to your store.</p></div></div><div class="toolbar"><strong id="storeJoinCode" style="font-size:24px;letter-spacing:2px">Loading…</strong><button class="secondary" onclick="window.copyStockEaseJoinCode?.()">Copy code</button></div></div><div class="card"><h3>Store preferences</h3><div class="field"><label>DISPLAY CURRENCY</label><select id="currency"><option value="IDR">Indonesian Rupiah (IDR)</option><option value="USD">US Dollar (USD · approx. Rp16,000 per $1)</option></select></div><div class="field"><label>LOW-STOCK THRESHOLD</label><input id="threshold" type="number" min="0" value="10"></div><button class="primary" onclick="saveSettings()">Save settings</button><div id="settingsMsg" class="notice" style="display:none"></div></div><div class="card"><h3>About StockEase</h3><p class="muted small">StockEase is a small-business inventory and point-of-sale app. Products, stock and new sales are synced through your store's Supabase database.</p><button class="danger" onclick="resetDemo()">Reset demo data</button></div></section>
 </main></div>
 
@@ -75,6 +111,9 @@ let settings=JSON.parse(localStorage.getItem('se_settings')||'null')||{
 let threshold=Number(settings.threshold??10);
 let remoteReady=false;
 let syncing=false;
+let stockMovements=[];
+let stockMovementsLoaded=false;
+let stockMovementsLoading=false;
 
 const money=n=>settings.currency==='USD'
   ? '$'+(Number(n)/16000).toLocaleString('en-US',{maximumFractionDigits:2})
@@ -104,15 +143,25 @@ function showPage(id){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
   document.getElementById('pageTitle').textContent=({
     pos:'Point of Sale',inventory:'Inventory',transactions:'Transactions',
-    employees:'Employees',profit:'Profit & Forecast',account:'Account'
+    stockHistory:'Stock History',employees:'Employees',profit:'Profit & Forecast',account:'Account'
   }[id]||'Dashboard');
   render();
   if(id==='employees') window.loadStockEaseEmployees?.();
+  if(id==='stockHistory') loadStockMovements();
 }
 
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 
+function sortTransactionsNewestFirst(){
+  transactions.sort((a,b)=>{
+    const dateA=Date.parse(a.date);
+    const dateB=Date.parse(b.date);
+    return (Number.isFinite(dateB)?dateB:0)-(Number.isFinite(dateA)?dateA:0);
+  });
+}
+
 function render(){
+  sortTransactionsNewestFirst();
   let units=products.reduce((sum,p)=>sum+Number(p.stock||0),0);
   let low=products.filter(p=>p.stock>0&&p.stock<=threshold).length;
   let today=transactions.filter(t=>new Date(t.date).toDateString()===new Date().toDateString());
@@ -133,6 +182,7 @@ function render(){
   renderInventory();
   renderPOS();
   renderTransactions();
+  renderStockMovements();
   renderDashboard();
   renderProfit();
 
@@ -410,61 +460,155 @@ function checkout(){
 }
 
 function renderProfit(){
-  const since=new Date();since.setDate(since.getDate()-29);since.setHours(0,0,0,0);
-  const recent=transactions.filter(t=>new Date(t.date)>=since);
-  const metrics=new Map(products.map(p=>[p.id,{units:0,revenue:0,cost:0,profit:0,hasCost:p.purchaseCost!=null}]));
-  let gross=0,units=0;
+  const now=new Date();
+  const currentStart=new Date(now);
+  currentStart.setHours(0,0,0,0);
+  currentStart.setDate(currentStart.getDate()-29);
+  const previousStart=new Date(currentStart);
+  previousStart.setDate(previousStart.getDate()-30);
 
-  recent.forEach(t=>(t.items||[]).forEach(i=>{
-    let m=metrics.get(i.productId);
-    if(!m){m={units:0,revenue:0,cost:0,profit:0,hasCost:i.purchaseCost!=null};metrics.set(i.productId,m)}
-    m.units+=Number(i.qty)||0;
-    m.revenue+=(Number(i.price)||0)*(Number(i.qty)||0);
-    units+=Number(i.qty)||0;
-    if(i.purchaseCost!=null){
-      let c=Number(i.purchaseCost)||0;
-      m.cost+=c*(Number(i.qty)||0);
-      m.profit+=((Number(i.price)||0)-c)*(Number(i.qty)||0);
-      gross+=((Number(i.price)||0)-c)*(Number(i.qty)||0);
-    }
-  }));
-
-  const ranked=products.filter(p=>p.purchaseCost!=null).map(p=>({
-    p,...(metrics.get(p.id)||{units:0,revenue:0,cost:0,profit:0})
-  })).sort((a,b)=>b.profit-a.profit);
-
-  const row=x=>`<tr><td><b>${esc(x.p.name)}</b><div class="sub">${esc(x.p.sku)}</div></td><td>${x.units}</td><td><b style="color:${x.profit>=0?'var(--green)':'var(--red)'}">${money(x.profit)}</b></td></tr>`;
-  document.getElementById('pfTop').innerHTML=ranked.slice(0,5).map(row).join('')||'<tr><td colspan="3" class="empty">Add purchase costs and record sales to see rankings.</td></tr>';
-  document.getElementById('pfBottom').innerHTML=ranked.slice(-5).reverse().map(row).join('')||'<tr><td colspan="3" class="empty">No profit data yet.</td></tr>';
-  document.getElementById('pfGross').textContent=money(gross);
-  document.getElementById('pfUnits').textContent=units;
-  document.getElementById('pfCosted').textContent=products.filter(p=>p.purchaseCost!=null).length;
-
-  let budget=0;
-  let recs=products.map(p=>{
-    let m=metrics.get(p.id)||{units:0,profit:0};
-    let daily=m.units/30,forecast=Math.ceil(daily*30);
-    let profitPerUnit=p.purchaseCost==null?null:p.price-p.purchaseCost;
-    let profitRank=ranked.findIndex(x=>x.p.id===p.id);
-    let isTop=profitRank>=0&&profitRank<Math.max(1,Math.ceil(ranked.length*0.25));
-    let isWeak=profitPerUnit!=null&&(profitPerUnit<=0||(m.profit<=0&&m.units>0));
-    let buffer=isTop?1.25:(isWeak?0.8:1.0);
-    let target=Math.ceil(forecast*buffer),buy=Math.max(0,target-p.stock);
-    let guidance=p.purchaseCost==null?'Add purchase cost':buy===0?'No purchase needed':isTop?'Prioritize':isWeak?'Reduce / review':'Buy to demand';
-    if(p.purchaseCost!=null)budget+=buy*p.purchaseCost;
-    return {p,forecast,buy,cost:p.purchaseCost==null?null:buy*p.purchaseCost,guidance,profitPerUnit};
-  }).sort((a,b)=>{
-    let ap=a.profitPerUnit??-Infinity,bp=b.profitPerUnit??-Infinity;
-    return bp-ap||b.forecast-a.forecast;
+  const currentSales=transactions.filter(t=>{
+    const d=new Date(t.date);
+    return !Number.isNaN(d.getTime())&&d>=currentStart&&d<=now;
+  });
+  const previousSales=transactions.filter(t=>{
+    const d=new Date(t.date);
+    return !Number.isNaN(d.getTime())&&d>=previousStart&&d<currentStart;
   });
 
+  const metrics=new Map(products.map(p=>[String(p.id),{
+    currentUnits:0,previousUnits:0
+  }]));
+  let gross=0,revenue=0,units=0;
+
+  currentSales.forEach(t=>(t.items||[]).forEach(i=>{
+    const qty=Number(i.qty)||0;
+    const price=Number(i.price)||0;
+    const m=metrics.get(String(i.productId));
+    revenue+=price*qty;
+    units+=qty;
+    if(i.purchaseCost!=null&&Number.isFinite(Number(i.purchaseCost))){
+      gross+=(price-Number(i.purchaseCost))*qty;
+    }
+    if(m)m.currentUnits+=qty;
+  }));
+
+  previousSales.forEach(t=>(t.items||[]).forEach(i=>{
+    const m=metrics.get(String(i.productId));
+    if(m)m.previousUnits+=Number(i.qty)||0;
+  }));
+
+  const rows=products.map(p=>{
+    const m=metrics.get(String(p.id))||{currentUnits:0,previousUnits:0};
+    const current=m.currentUnits,previous=m.previousUnits;
+    let trend='No sales',trendClass='low',changeLabel='—';
+    if(previous===0&&current>0){
+      trend='New demand';trendClass='safe';changeLabel='New';
+    }else if(previous>0){
+      const change=((current-previous)/previous)*100;
+      changeLabel=(change>0?'+':'')+Math.round(change)+'%';
+      if(change>5){trend='Increasing';trendClass='safe';}
+      else if(change< -5){trend='Declining';trendClass='critical';}
+      else{trend='Stable';trendClass='low';}
+    }
+    const forecast=Math.ceil(previous===0?current:(current*0.7+previous*0.3));
+    const target=Math.ceil(forecast*1.2);
+    const buy=Math.max(0,target-Number(p.stock||0));
+    const hasCost=p.purchaseCost!=null&&Number.isFinite(Number(p.purchaseCost))&&Number(p.purchaseCost)>=0;
+    const cost=hasCost?buy*Number(p.purchaseCost):null;
+    return {p,current,previous,trend,trendClass,changeLabel,forecast,target,buy,cost,hasCost};
+  });
+
+  const budget=rows.reduce((sum,r)=>sum+(r.cost==null?0:r.cost),0);
+  document.getElementById('pfRevenue').textContent=money(revenue);
+  document.getElementById('pfGross').textContent=money(gross);
+  document.getElementById('pfUnits').textContent=units;
   document.getElementById('pfBudget').textContent=money(budget);
-  document.getElementById('pfRecs').innerHTML=recs.map(r=>`
-    <tr><td><b>${esc(r.p.name)}</b><div class="sub">${esc(r.p.sku)}</div></td>
-    <td>${r.forecast} units</td><td>${r.p.stock}</td><td><b>${r.buy} units</b></td>
-    <td>${r.cost==null?'—':money(r.cost)}</td>
-    <td><span class="pill ${r.guidance==='Prioritize'?'safe':r.guidance==='Add purchase cost'?'low':'safe'}">${r.guidance}</span></td></tr>
-  `).join('')||'<tr><td colspan="6" class="empty">Add products to get recommendations.</td></tr>';
+
+  document.getElementById('pfTrends').innerHTML=rows
+    .slice().sort((a,b)=>b.current-a.current||a.p.name.localeCompare(b.p.name))
+    .map(r=>`<tr>
+      <td><b>${esc(r.p.name)}</b><div class="sub">${esc(r.p.sku)}</div></td>
+      <td>${r.previous}</td><td><b>${r.current}</b></td><td>${r.changeLabel}</td>
+      <td><span class="pill ${r.trendClass}">${r.trend}</span></td><td><b>${r.forecast} units</b></td>
+    </tr>`).join('')||'<tr><td colspan="6" class="empty">Add products and record sales to see demand trends.</td></tr>';
+
+  document.getElementById('pfRecs').innerHTML=rows
+    .slice().sort((a,b)=>b.buy-a.buy||b.forecast-a.forecast||a.p.name.localeCompare(b.p.name))
+    .map(r=>{
+      const guidance=!r.hasCost&&r.buy>0?'Add purchase cost':r.buy>0?'Reorder':r.forecast===0?'No recent demand':'Stock sufficient';
+      const cls=r.buy>0?'low':'safe';
+      return `<tr>
+        <td><b>${esc(r.p.name)}</b><div class="sub">${esc(r.p.sku)}</div></td>
+        <td>${r.forecast} units</td><td>${Number(r.p.stock||0)}</td><td>${r.target} units</td>
+        <td><b>${r.buy} units</b></td><td>${r.cost==null?'—':money(r.cost)}</td>
+        <td><span class="pill ${cls}">${guidance}</span></td>
+      </tr>`;
+    }).join('')||'<tr><td colspan="7" class="empty">Add products to get reorder recommendations.</td></tr>';
+}
+
+async function loadStockMovements(){
+  const db=dbClient(),current=session();
+  const message=document.getElementById('smMessage');
+  if(!db||!current?.store?.id){
+    if(message)message.textContent='Connect to your store to view stock movement history.';
+    return;
+  }
+  if(stockMovementsLoading)return;
+  stockMovementsLoading=true;
+  if(message)message.textContent='Loading stock movements…';
+  try{
+    const {data,error}=await db.from('stock_movements')
+      .select('id,store_id,product_id,product_name,performed_by,movement_type,quantity,stock_before,stock_after,transaction_id,created_at')
+      .eq('store_id',current.store.id)
+      .order('created_at',{ascending:false});
+    if(error)throw error;
+    stockMovements=data||[];
+    stockMovementsLoaded=true;
+    if(message)message.textContent=stockMovements.length+' movement record(s) loaded.';
+    renderStockMovements();
+  }catch(err){
+    console.error('StockEase movement history failed:',err);
+    if(message)message.textContent='Could not load stock history: '+err.message;
+    document.getElementById('smRows').innerHTML='<tr><td colspan="8" class="empty">Unable to load stock history. Check the connection and table permissions.</td></tr>';
+  }finally{
+    stockMovementsLoading=false;
+  }
+}
+
+function renderStockMovements(){
+  const rows=document.getElementById('smRows');
+  if(!rows)return;
+  const q=(document.getElementById('smSearch')?.value||'').trim().toLowerCase();
+  const type=document.getElementById('smType')?.value||'ALL';
+  const all=stockMovements||[];
+  const filtered=all.filter(m=>(type==='ALL'||m.movement_type===type)&&(
+    !q||String(m.product_name||'').toLowerCase().includes(q)||
+    String(m.performed_by||'').toLowerCase().includes(q)||
+    String(m.transaction_id||'').toLowerCase().includes(q)
+  ));
+  const added=all.filter(m=>m.movement_type==='STOCK_IN').reduce((n,m)=>n+Number(m.quantity||0),0);
+  const removed=all.filter(m=>m.movement_type==='STOCK_OUT'||m.movement_type==='SALE').reduce((n,m)=>n+Number(m.quantity||0),0);
+  document.getElementById('smTotal').textContent=all.length;
+  document.getElementById('smAdded').textContent=added;
+  document.getElementById('smRemoved').textContent=removed;
+  document.getElementById('smLatest').textContent=all.length?new Date(all[0].created_at).toLocaleDateString(): '—';
+  rows.innerHTML=filtered.map(m=>{
+    const label=m.movement_type==='STOCK_IN'?'Stock In':m.movement_type==='STOCK_OUT'?'Stock Out':'POS Sale';
+    const cls=m.movement_type==='STOCK_IN'?'safe':m.movement_type==='STOCK_OUT'?'low':'critical';
+    const reference=m.transaction_id?String(m.transaction_id).slice(0,8).toUpperCase():'—';
+    const user=m.performed_by?String(m.performed_by).slice(0,8)+'…':'—';
+    return `<tr><td>${new Date(m.created_at).toLocaleString()}</td><td><b>${esc(m.product_name)}</b></td><td><span class="pill ${cls}">${label}</span></td><td><b>${m.quantity}</b></td><td>${m.stock_before}</td><td>${m.stock_after}</td><td title="${esc(m.performed_by||'')}">${esc(user)}</td><td>${reference}</td></tr>`;
+  }).join('')||`<tr><td colspan="8" class="empty">${all.length?'No movements match your filters.':'No stock movements recorded yet.'}</td></tr>`;
+}
+
+function exportStockMovementsCSV(){
+  const headers=['Date','Product','Movement','Quantity','Stock Before','Stock After','Performed By','Transaction ID'];
+  const rows=(stockMovements||[]).map(m=>[m.created_at,m.product_name,m.movement_type,m.quantity,m.stock_before,m.stock_after,m.performed_by||'',m.transaction_id||'']);
+  const csv=[headers,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download='stock-movements.csv';a.click();URL.revokeObjectURL(url);
 }
 
 function renderTransactions(){
@@ -685,6 +829,7 @@ async function loadSharedData(){
 
     remoteReady=true;
     render();
+    if(document.getElementById('stockHistory')?.classList.contains('active')) loadStockMovements();
   }catch(err){
     console.error('StockEase sync failed:',err);
     alert('Could not sync StockEase data: '+err.message);
