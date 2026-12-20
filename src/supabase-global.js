@@ -8,6 +8,7 @@ let mode = 'login';
 let currentUser = null;
 let currentRole = null;
 let currentStore = null;
+let storeSettingsChannel = null;
 
 const $ = (id) => document.getElementById(id);
 
@@ -207,6 +208,35 @@ async function enterApp(user) {
   currentRole = membership.role;
   currentStore = store;
 
+  // Keep the selected display currency synchronized for all members of this store.
+  if (storeSettingsChannel) {
+    await supabase.removeChannel(storeSettingsChannel);
+    storeSettingsChannel = null;
+  }
+  storeSettingsChannel = supabase
+    .channel(`stockease-store-settings-${store.id}`)
+    .on('postgres_changes', {
+      event: 'UPDATE',
+      schema: 'public',
+      table: 'stores',
+      filter: `id=eq.${store.id}`
+    }, (payload) => {
+      if (!payload.new || currentStore?.id !== store.id) return;
+      currentStore = {
+        ...currentStore,
+        ...payload.new,
+        currency: payload.new.currency || 'IDR'
+      };
+      window.stockEaseSession = {
+        ...window.stockEaseSession,
+        store: currentStore
+      };
+      window.dispatchEvent(new CustomEvent('stockease:store-updated', {
+        detail: currentStore
+      }));
+    })
+    .subscribe();
+
   $('authGate').style.display = 'none';
   document.querySelector('.app').style.display = 'flex';
 
@@ -396,6 +426,10 @@ async function logout() {
   currentUser = null;
   currentRole = null;
   currentStore = null;
+  if (storeSettingsChannel) {
+    await supabase.removeChannel(storeSettingsChannel);
+    storeSettingsChannel = null;
+  }
 
   window.stockEaseSession = null;
 

@@ -19,7 +19,7 @@
 <div class="card"><div class="cardhead"><h3>Recent transactions</h3><button class="mini" onclick="showPage('transactions')">See history →</button></div><div id="recent"></div></div>
 </section>
 <section class="page" id="pos"><div class="pagehead"><h2>Point of Sale</h2><p>Select products, build a cart, and record a payment.</p></div><div class="card"><div class="cardhead"><h3>Product catalogue</h3><input class="search" id="posSearch" placeholder="Search product or SKU…" oninput="renderPOS()"></div><div id="posProducts"></div></div><div class="card"><div class="cardhead"><h3>Current cart</h3><button class="mini" onclick="clearCart()">Clear cart</button></div><div id="cartLines"></div><div class="cartbar"><div><div class="small">TOTAL · <span id="cartCount">0</span> UNITS</div><b id="cartTotal">Rp0</b></div><button style="background:white;color:var(--blue)" onclick="checkout()">Checkout →</button></div></div></section>
-<section class="page" id="inventory"><div class="welcome"><div><h2>Inventory management</h2><p>Manage products, quantities, and stock alerts.</p></div><button class="primary" id="addProductBtn" onclick="openProduct()">＋ Add product</button></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Products</div><div class="statnum" id="iProducts">0</div></div><div class="stat"><div class="stathead">Low stock</div><div class="statnum" id="iLow">0</div></div><div class="stat"><div class="stathead">Out of stock</div><div class="statnum" id="iOut">0</div></div><div class="stat"><div class="stathead">Inventory value</div><div class="statnum" id="iValue">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>Products</h3><input class="search" id="invSearch" placeholder="Search name or SKU…" oninput="renderInventory()"></div><div class="filters" id="stockFilters"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="low">Low stock</button><button class="chip" data-filter="out">Out of stock</button></div><div class="filters"><label class="muted small" for="categoryFilter">Category:</label><select class="search" id="categoryFilter" onchange="setCategoryFilter(this.value)" style="min-width:160px;padding:8px 10px"><option value="all">All categories</option></select><span class="muted small">Sort:</span><button class="chip on" data-sort="name">Name</button><button class="chip" data-sort="stock">Stock</button><button class="chip" data-sort="price">Price</button></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>SELL PRICE</th><th>BUY COST</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="invRows"></tbody></table></div></div></section>
+<section class="page" id="inventory"><div class="welcome"><div><h2>Inventory management</h2><p>Manage products, quantities, and stock alerts.</p></div><button class="primary" id="addProductBtn" onclick="openProduct()">＋ Add product</button></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Products</div><div class="statnum" id="iProducts">0</div></div><div class="stat"><div class="stathead">Low stock</div><div class="statnum" id="iLow">0</div></div><div class="stat"><div class="stathead">Out of stock</div><div class="statnum" id="iOut">0</div></div><div class="stat"><div class="stathead">Potential Stock Sales Value</div><div class="statnum" id="iValue">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>Products</h3><input class="search" id="invSearch" placeholder="Search name or SKU…" oninput="renderInventory()"></div><div class="filters" id="stockFilters"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="low">Low stock</button><button class="chip" data-filter="out">Out of stock</button></div><div class="filters"><label class="muted small" for="categoryFilter">Category:</label><select class="search" id="categoryFilter" onchange="setCategoryFilter(this.value)" style="min-width:160px;padding:8px 10px"><option value="all">All categories</option></select><span class="muted small">Sort:</span><button class="chip on" data-sort="name">Name</button><button class="chip" data-sort="stock">Stock</button><button class="chip" data-sort="price">Price</button></div><div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>SELL PRICE</th><th>BUY COST</th><th>STOCK</th><th>STATUS</th><th>ACTIONS</th></tr></thead><tbody id="invRows"></tbody></table></div></div></section>
 <section class="page" id="transactions"><div class="pagehead"><h2>Transaction history</h2><p>Review sales, payment methods, and receipts.</p></div><div class="stats" style="margin-top:0"><div class="stat"><div class="stathead">Sales total</div><div class="statnum" id="tRevenue">Rp0</div></div><div class="stat"><div class="stathead">Orders</div><div class="statnum" id="tOrders">0</div></div><div class="stat"><div class="stathead">Units sold</div><div class="statnum" id="tUnits">0</div></div><div class="stat"><div class="stathead">Average order</div><div class="statnum" id="tAov">Rp0</div></div></div><div class="card"><div class="cardhead"><h3>All transactions</h3><input class="search" id="trxSearch" placeholder="Search transaction ID…" oninput="renderTransactions()"></div><div class="filters" id="periodFilters"><button class="chip on" data-period="all">All time</button><button class="chip" data-period="day">Today</button><button class="chip" data-period="week">7 days</button><button class="chip" data-period="month">This month</button></div><div class="filters" id="payFilters"><button class="chip on" data-pay="ALL">All payments</button><button class="chip" data-pay="CASH">Cash</button><button class="chip" data-pay="QRIS">QRIS</button><button class="chip" data-pay="CARD">Card</button></div><div class="tablewrap"><table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>PAYMENT</th><th>TOTAL</th><th>DETAIL</th></tr></thead><tbody id="trxRows"></tbody></table></div><div class="toolbar" style="margin-top:12px"><button class="secondary" onclick="exportCSV()">↓ Export CSV</button></div></div></section>
 <section class="page" id="stockHistory">
   <div class="pagehead"><h2>Stock movement history</h2><p>Track every manual stock adjustment and POS deduction across your store.</p></div>
@@ -59,7 +59,7 @@
     <div class="tablewrap"><table><thead><tr><th>PRODUCT</th><th>FORECAST DEMAND</th><th>CURRENT STOCK</th><th>TARGET STOCK</th><th>SUGGESTED BUY</th><th>EST. COST</th><th>GUIDANCE</th></tr></thead><tbody id="pfRecs"></tbody></table></div>
   </div>
 </section>
-<section class="page" id="account"><div class="pagehead"><h2>Account & store settings</h2><p>Manage your profile and inventory preferences.</p></div><div class="card"><h3>Profile</h3><div class="field"><label>DISPLAY NAME</label><input id="ownerName" value="Store Owner"></div><div class="field"><label>STORE NAME</label><input id="storeName" value="StockEase Demo Store"></div><button class="primary" onclick="saveSettings()">Save profile</button></div><div class="card"><div class="cardhead"><div><h3>Employee invite code</h3><p class="sub">Share this code only with people you want to invite to your store.</p></div></div><div class="toolbar"><strong id="storeJoinCode" style="font-size:24px;letter-spacing:2px">Loading…</strong><button class="secondary" onclick="window.copyStockEaseJoinCode?.()">Copy code</button></div></div><div class="card"><h3>Store preferences</h3><div class="field"><label>DISPLAY CURRENCY</label><select id="currency"><option value="IDR">Indonesian Rupiah (IDR)</option><option value="USD">US Dollar (USD · approx. Rp16,000 per $1)</option></select></div><div class="field"><label>LOW-STOCK THRESHOLD</label><input id="threshold" type="number" min="0" value="10"></div><button class="primary" onclick="saveSettings()">Save settings</button><div id="settingsMsg" class="notice" style="display:none"></div></div><div class="card"><h3>About StockEase</h3><p class="muted small">StockEase is a small-business inventory and point-of-sale app. Products, stock and new sales are synced through your store's Supabase database.</p><button class="danger" onclick="resetDemo()">Reset demo data</button></div></section>
+<section class="page" id="account"><div class="pagehead"><h2>Account & store settings</h2><p>Manage your profile and inventory preferences.</p></div><div class="card"><h3>Profile</h3><div class="field"><label>DISPLAY NAME</label><input id="ownerName" value="Store Owner"></div><div class="field"><label>STORE NAME</label><input id="storeName" value="StockEase Demo Store"></div><button class="primary" onclick="saveSettings()">Save profile</button></div><div class="card"><div class="cardhead"><div><h3>Employee invite code</h3><p class="sub">Share this code only with people you want to invite to your store.</p></div></div><div class="toolbar"><strong id="storeJoinCode" style="font-size:24px;letter-spacing:2px">Loading…</strong><button class="secondary" onclick="window.copyStockEaseJoinCode?.()">Copy code</button></div></div><div class="card"><h3>Store preferences</h3><div class="field"><label>DISPLAY CURRENCY</label><select id="currency"><option value="IDR">Indonesian Rupiah (IDR)</option><option value="USD">US Dollar (USD · fixed rate Rp16,000 per $1)</option></select></div><div class="field"><label>LOW-STOCK THRESHOLD</label><input id="threshold" type="number" min="0" value="10"></div><button class="primary" onclick="saveSettings()">Save settings</button><div id="settingsMsg" class="notice" style="display:none"></div></div><div class="card"><h3>About StockEase</h3><p class="muted small">StockEase is a small-business inventory and point-of-sale app. Products, stock and new sales are synced through your store's Supabase database.</p><button class="danger" onclick="resetDemo()">Reset demo data</button></div></section>
 </main></div>
 
 <div id="authGate" style="display:none;position:fixed;inset:0;background:#f5f7fb;z-index:20;overflow:auto;padding:24px">
@@ -115,9 +115,26 @@ let stockMovements=[];
 let stockMovementsLoaded=false;
 let stockMovementsLoading=false;
 
-const money=n=>settings.currency==='USD'
-  ? '$'+(Number(n)/16000).toLocaleString('en-US',{maximumFractionDigits:2})
-  : 'Rp'+Number(n).toLocaleString('id-ID');
+// All monetary values are stored in IDR. Currency preference changes display only.
+const IDR_PER_USD=16000;
+const money=value=>{
+  const amount=Number(value);
+  const safeAmount=Number.isFinite(amount)?amount:0;
+  if(settings.currency==='USD'){
+    return new Intl.NumberFormat('en-US',{
+      style:'currency',
+      currency:'USD',
+      minimumFractionDigits:2,
+      maximumFractionDigits:2
+    }).format(safeAmount/IDR_PER_USD);
+  }
+  return new Intl.NumberFormat('id-ID',{
+    style:'currency',
+    currency:'IDR',
+    minimumFractionDigits:0,
+    maximumFractionDigits:0
+  }).format(safeAmount);
+};
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
   '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
@@ -716,6 +733,7 @@ async function saveSettings(){
     };
     threshold=nextThreshold;
     localStorage.setItem('se_settings',JSON.stringify(settings));
+    window.dispatchEvent(new CustomEvent('stockease:store-updated',{detail:current.store}));
     message.textContent='Store name and currency saved to Supabase for everyone in this store.';
     render();
   }catch(err){
@@ -837,6 +855,18 @@ async function loadSharedData(){
     syncing=false;
   }
 }
+
+window.addEventListener('stockease:store-updated',(event)=>{
+  const store=event.detail;
+  if(!store)return;
+  settings={
+    ...settings,
+    store:store.name||settings.store,
+    currency:store.currency==='USD'?'USD':'IDR'
+  };
+  localStorage.setItem('se_settings',JSON.stringify(settings));
+  render();
+});
 
 window.addEventListener('stockease:ready',()=>{
   const current=session();
